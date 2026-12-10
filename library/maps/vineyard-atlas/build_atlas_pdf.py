@@ -402,7 +402,6 @@ def build_story(data, styles):
             styles["cover_meta"],
         )
     )
-    story.append(Paragraph(atlas["license"], styles["cover_meta"]))
     story.append(PageBreak())
 
     # ----- TABLE OF CONTENTS -----
