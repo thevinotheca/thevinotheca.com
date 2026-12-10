@@ -131,4 +131,4 @@ The pipeline reproduces identity clustering (D-scores → k-means), terroir clus
 
 ## Part of Vinotheca
 
-One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/library/inquiries/soul-of-wine/. The works share one repository, one licence and one site.
+One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/library/inquiries/soul-of-wine/. The works share one repository and one site.

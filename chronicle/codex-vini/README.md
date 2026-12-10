@@ -40,7 +40,6 @@ Each wine is tagged with:
 | `grape_profiles.json` | One-paragraph reference for each of the 101 TasteRank grape varieties |
 | `region_profiles.json` | Terroir profile (climate, soils, varieties, winemaking, history) for 57 regions, from Soul of Wine |
 | `README.md` | This file |
-| `LICENSE` | CC BY-NC 4.0 |
 
 ## How to use
 
@@ -109,7 +108,7 @@ The grape reference draws on my [TasteRank Grape Variety Reference](/library/inq
 
 ## License
 
-This work is licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/). You are free to share and adapt this material for non-commercial purposes with attribution.
+All rights reserved.
 
 ---
 
@@ -117,4 +116,4 @@ This work is licensed under [Creative Commons Attribution-NonCommercial 4.0 Inte
 
 ## Part of Vinotheca
 
-One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/chronicle/codex-vini/. The works share one repository, one licence and one site.
+One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/chronicle/codex-vini/. The works share one repository and one site.

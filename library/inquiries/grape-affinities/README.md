@@ -31,7 +31,6 @@ A map of how grape varieties relate to one another. An interactive force-directe
 | `docs/data-appendix.pdf` | Complete sensory profiles, rankings, and community assignments |
 | `docs/grape-reference.pdf` | One-paragraph profiles for all 101 grape varieties |
 | `README.md` | This file |
-| `LICENSE` | CC BY-NC 4.0 license |
 
 ## How to Use
 
@@ -51,7 +50,7 @@ Each grape variety is profiled on 13 sensory dimensions (scored 0–5) drawn fro
 
 ## License
 
-This work is licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/). You are free to share and adapt this material for non-commercial purposes with attribution.
+All rights reserved.
 
 ---
 
@@ -59,4 +58,4 @@ This work is licensed under [Creative Commons Attribution-NonCommercial 4.0 Inte
 
 ## Part of Vinotheca
 
-One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/library/inquiries/grape-affinities/. The works share one repository, one licence and one site.
+One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/library/inquiries/grape-affinities/. The works share one repository and one site.

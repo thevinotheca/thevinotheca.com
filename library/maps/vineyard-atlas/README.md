@@ -21,7 +21,6 @@ An interactive map of the world's greatest vineyard sites, organized by grape va
 | `index.html` | Self-contained interactive atlas (HTML + CSS + JS) |
 | `The_Grand_Cru_Atlas.pdf` | Printable reference version of the atlas |
 | `README.md` | This file |
-| `LICENSE` | CC BY-NC 4.0 license |
 
 ## How to Use
 
@@ -35,7 +34,7 @@ This project grew out of 20+ years of wine collecting and study. It is a persona
 
 ## License
 
-This work is licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/). You are free to share and adapt this material for non-commercial purposes with attribution.
+All rights reserved.
 
 ---
 
@@ -43,4 +42,4 @@ This work is licensed under [Creative Commons Attribution-NonCommercial 4.0 Inte
 
 ## Part of Vinotheca
 
-One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/library/maps/vineyard-atlas/. The works share one repository, one licence and one site.
+One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/library/maps/vineyard-atlas/. The works share one repository and one site.

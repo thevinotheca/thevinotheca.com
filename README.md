@@ -36,7 +36,7 @@ The site deploys on push to `main` via Cloudflare Pages. There is no build step 
 
 ## License
 
-Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0) — see [LICENSE](LICENSE).
+All rights reserved.
 
 You are free to share and adapt the material, provided you give appropriate credit and do not use it for commercial purposes.
 

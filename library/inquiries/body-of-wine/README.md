@@ -101,4 +101,4 @@ The intellectual content of the study lives here as prose. The data, pipeline, a
 
 ## Part of Vinotheca
 
-One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/library/inquiries/body-of-wine/. The works share one repository, one licence and one site.
+One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/library/inquiries/body-of-wine/. The works share one repository and one site.

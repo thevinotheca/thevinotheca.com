@@ -23,7 +23,6 @@ Usage:
     python3 build_atlas_pdf.py                     # writes The_Maker_Atlas.pdf
     python3 build_atlas_pdf.py --out path.pdf      # custom output path
 
-Vinotheca · CC BY-NC 4.0
 """
 from __future__ import annotations
 
@@ -715,11 +714,6 @@ def build(estates_path, out_path):
         f"{len({e['country'] for e in estates})} countries",
         styles["CoverMeta"],
     ))
-    story.append(Spacer(1, 0.3 * cm))
-    story.append(Paragraph(
-        "Vinotheca · published under CC BY-NC 4.0",
-        styles["CoverMeta"],
-    ))
 
     # Switch to body template before the next page break, so the TOC inherits it.
     story.append(NextPageTemplate("Body"))
@@ -893,13 +887,6 @@ def build(estates_path, out_path):
             "under its present name or by its present family. Where the "
             "underlying viticultural operation is older than the present "
             "estate, a brief note distinguishes the two."
-        ),
-        (
-            "<b>License.</b> This atlas is published under a Creative Commons "
-            "Attribution-NonCommercial 4.0 International licence (CC BY-NC 4.0). "
-            "It may be redistributed and adapted for non-commercial use with "
-            "attribution. The full licence text is at "
-            "<i>creativecommons.org/licenses/by-nc/4.0</i>."
         ),
         (
             "<b>Sibling reference.</b> The Maker Atlas sits alongside <i>The "

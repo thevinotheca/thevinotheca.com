@@ -55,7 +55,6 @@ The three signals are the codex's fixed alternative to a numeric rating; that is
 | `winemakers.json` | Single source of truth — every winemaker as a JSON object |
 | `regions.json` | Region → lat/lng lookup |
 | `README.md` | This file |
-| `LICENSE` | CC BY-NC 4.0 |
 
 
 ## How to use
@@ -134,7 +133,7 @@ The companion record of wines tasted lives at [Codex Vini](/chronicle/codex-vini
 
 ## License
 
-This work is licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/). You are free to share and adapt this material for non-commercial purposes with attribution.
+All rights reserved.
 
 ---
 
@@ -142,4 +141,4 @@ This work is licensed under [Creative Commons Attribution-NonCommercial 4.0 Inte
 
 ## Part of Vinotheca
 
-One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/chronicle/codex-vinitorum/. The works share one repository, one licence and one site.
+One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/chronicle/codex-vinitorum/. The works share one repository and one site.

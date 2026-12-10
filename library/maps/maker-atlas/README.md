@@ -29,8 +29,8 @@ python3 -m http.server 8000
 
 ## License
 
-Published under the **Creative Commons Attribution-NonCommercial 4.0 International** licence (CC BY-NC 4.0). See [LICENSE](./LICENSE).
+All rights reserved.
 
 ## Part of Vinotheca
 
-One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/library/maps/maker-atlas/. The works share one repository, one licence and one site.
+One of the works of [Vinotheca](https://thevinotheca.com), a library of wine works, published at https://thevinotheca.com/library/maps/maker-atlas/. The works share one repository and one site.
