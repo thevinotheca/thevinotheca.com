@@ -106,6 +106,13 @@
   color: var(--ink-faint);
 }
 
+/* In a narrow side rail the same footer is set closer, and its lines break evenly. */
+.vt-footer--rail .vt-footer-motto { gap: 10px; margin-bottom: 12px; }
+.vt-footer--rail .vt-footer-fleuron { font-size: 16px; }
+.vt-footer--rail .vt-footer-links { margin-bottom: 12px; text-wrap: balance; }
+.vt-footer--rail .vt-footer-links a { margin: 0 8px; }
+.vt-footer--rail .vt-footer-rights { text-wrap: balance; }
+
 /* Tablet (iPad portrait and landscape) */
 @media (min-width: 641px) and (max-width: 1024px) {
   .vt-footer { margin-top: 100px; }
