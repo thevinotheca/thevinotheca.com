@@ -445,6 +445,25 @@
     font-weight: 400;
   }
 
+  /* ---- Plain prose (the About page) ---- */
+
+  .prose p {
+    margin-bottom: 22px;
+  }
+
+  .prose p a {
+    color: var(--wine);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .prose p a:hover {
+    color: var(--wine-light);
+    border-bottom-color: var(--wine);
+  }
+
   /* ---- Responsive ---- */
 
   /* Phone */
