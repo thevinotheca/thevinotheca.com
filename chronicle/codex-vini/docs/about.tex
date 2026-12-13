@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+
+% --- Packages ---------------------------------------------------------------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={About Codex Vini},pdfauthor={Jure Skarabot}}
+
+% --- Bordeaux color (the Codex Vini house style, as in shrinkage.tex) -------
+\definecolor{bordeaux}{HTML}{5B1A2D}
+
+\newcommand{\rights}{\copyright\ Jure Skarabot \quad\textperiodcentered\quad
+    MMXXVI \quad\textperiodcentered\quad All rights reserved}
+
+% --- Page style: the rights line and the page number at the foot ------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{{\small\color{bordeaux}\rights}\\[0.3em]\small\thepage}
+\setlength{\footskip}{2.6em}
+
+% --- Section formatting (as in shrinkage.tex) -------------------------------
+\titleformat{\section}[block]
+    {\normalsize\scshape\color{bordeaux}}{}{0em}{}%
+    [\vspace{2pt}{\color{bordeaux}\hrule}]
+\titlespacing*{\section}{0pt}{1.5em}{0.6em}
+
+\setlength{\parskip}{0.6\baselineskip}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ============================================================================
+% TITLE BLOCK
+% ============================================================================
+\begin{center}
+    {\color{bordeaux}\rule{\textwidth}{0.4pt}}\\[0.6em]
+    {\Large\scshape\color{bordeaux} About Codex Vini}\\[0.4em]
+    {\itshape\color{bordeaux} A Personal Wine Book}\\[0.4em]
+    The instrument, what it records, and the documents beside it\\[0.6em]
+    {\color{bordeaux}\rule{\textwidth}{0.4pt}}
+\end{center}
+\vspace{0.5em}
+
+% ============================================================================
+\section{The Instrument}
+
+Codex Vini, the book of wine, is a personal wine book: a record of the wines
+one person has tasted, each with that person's own rating. It has three parts.
+\emph{The book} lists every wine and can be searched, sorted and filtered by
+country, region, grape, colour, rating and vintage. \emph{The atlas} places
+each wine on a map of where it came from. \emph{The collection} reads the
+whole: how the ratings are distributed, and which countries and grapes the
+record leans toward.
+
+% ============================================================================
+\section{A Book of One's Own}
+
+Each member keeps a separate book, private and seen by no one else. A member
+can export the whole record at any time, and can delete the account and
+everything in it. The page published on the Vinotheca site shows a sample,
+entered to show the book at work. Codex Vini is under development.
+
+% ============================================================================
+\section{What a Wine Records}
+
+Producer, wine, vintage, country, region, grape or category, colour, rating,
+and the date tasted.
+
+% ============================================================================
+\section{The Rating Scale}
+
+Ratings run from $0$ to $10$ with one decimal. How the scale is used is each
+member's own affair.
+
+% ============================================================================
+\section{Taxonomy}
+
+Wines are categorised by a single grape or category field. Grape varieties
+(Cabernet Sauvignon, Nebbiolo, Riesling) and named-wine categories (Barolo,
+Brunello di Montalcino, Champagne, Bordeaux Blend) sit as peers. A
+Châteauneuf-du-Pape is tagged \emph{Châteauneuf-du-Pape Blend}, not decomposed
+into its lead grape, Grenache. A varietal Grenache from another region is
+tagged \emph{Grenache}. This matches how sommeliers and merchants organise
+wine: by the identity on the label.
+
+% ============================================================================
+\section{Companion Documents}
+
+\textbf{Grapes.} One-paragraph profiles of 101 grape varieties: typical
+character, principal regions, origins, and stylistic signature.
+
+\textbf{Regions.} Terroir profiles of 59 wine regions, covering climate, soils,
+principal varieties, winemaking, production structure and historical position,
+each with the one word that names the region's identity in \emph{The Soul of
+Wine}.
+
+\textbf{Shrinkage.} The adjustment behind two of the collection's charts,
+average rating by country and average rating by grape. It stops a country with
+one high-rated wine from outranking a country with thirty consistent ones. The
+document gives the model, its derivation and a worked illustration.
+
+\end{document}

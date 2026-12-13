@@ -10,6 +10,8 @@
 \usepackage{xcolor}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Bayesian Shrinkage --- The Collection's Rating Adjustment},pdfauthor={Jure Skarabot}}
+\input{glyphtounicode}\pdfgentounicode=1
 
 % --- Bordeaux color (sampled from the Codex Vini house style) ---------------
 \definecolor{bordeaux}{HTML}{5B1A2D}
@@ -58,7 +60,7 @@
     {\color{bordeaux}\rule{\textwidth}{0.4pt}}\\[0.6em]
     {\Large\scshape\color{bordeaux} Bayesian Shrinkage}\\[0.4em]
     {\itshape\color{bordeaux} The Collection --- Rating Adjustment}\\[0.4em]
-    Hierarchical Model, Derivation, and Application to Codex Data\\[0.6em]
+    Hierarchical Model, Derivation, and an Illustrative Application\\[0.6em]
     Jure Skarabot \quad\textbullet\quad MMXXVI\\[0.4em]
     {\color{bordeaux}\rule{\textwidth}{0.4pt}}
 \end{center}
@@ -67,8 +69,10 @@
 % ============================================================================
 \section{Setting and Notation}
 
-The codex contains $118$ wines partitioned into $K$ groups (countries, or
-analogously grape categories). Let group $i$ have $n_i$ wines, each an
+Consider a record of $118$ wines partitioned into $K$ groups (countries, or
+analogously grape categories). The figures used throughout this document
+are an illustration, taken from one such record; a member's own book gives
+its own. Let group $i$ have $n_i$ wines, each an
 independent rating drawn from the group's underlying distribution, with
 sample mean
 \[
@@ -151,7 +155,7 @@ The estimator takes the clean closed form
     \boxed{\;\hat{\theta}_i \;=\; \frac{n_i\,\bar{x}_i + m\,\mu}{n_i + m}\;}.
 \]
 
-This is the formula implemented on the site. It is the posterior mean
+This is the formula Codex Vini uses in the collection. It is the posterior mean
 under the Normal--Normal hierarchical model; equivalently, it is the
 Bayes estimator under squared-error loss. As the sample size grows, the
 estimator converges to the raw mean; as it vanishes, the estimator
@@ -178,7 +182,7 @@ constant $m$, the estimate sits exactly halfway between the group mean
 and the grand mean.
 
 % ============================================================================
-\section{Empirical Bayes Estimation from Codex Data}
+\section{Empirical Bayes Estimation from the Illustrative Record}
 
 \subsection{Variance Components by Method of Moments}
 
@@ -186,7 +190,7 @@ The formula requires both variance components. In a fully Bayesian
 treatment these would have their own priors; the \emph{empirical Bayes}
 approach estimates them from the data by method of moments.
 
-With the current $118$ wines:
+With the $118$ wines of the illustration:
 \begin{align*}
     \hat{\mu}      &= 9.516, \\
     \hat{\sigma}^2 &= \mathrm{MSW} = 0.0616, \\
@@ -208,9 +212,9 @@ The empirical-Bayes shrinkage constant is
 
 \subsection{Choice of a Fixed Shrinkage Constant}
 
-The site uses a fixed $m = 5$ rather than the empirical-Bayes estimate.
+Codex Vini uses a fixed $m = 5$ rather than the empirical-Bayes estimate.
 With the empirical-Bayes estimate substantially larger than $5$, it
-would shrink ranks more aggressively than the site currently does ---
+would shrink ranks more aggressively than Codex Vini does ---
 reflecting that within-country variance greatly exceeds between-country
 variance, so most of the observed spread in raw country means is
 sampling noise rather than real differences in true group means. Two
@@ -220,7 +224,7 @@ empirical-Bayes value.
 \textbf{Stability of the estimate.} The between-group variance is itself
 estimated from only $11$ groups with at least two wines. Its sampling
 distribution is wide enough that the empirical-Bayes estimate could
-easily double or halve as the codex grows by a dozen wines. A fixed $m$
+easily double or halve as a record grows by a dozen wines. A fixed $m$
 produces a stable ranking that is not sensitive to small changes in the
 data.
 
@@ -235,7 +239,7 @@ trade-off.
 \section{Worked Example}
 
 Applying the estimator with $m = 5$ and grand mean $9.516$ to the
-current country data:
+country data of the illustration:
 
 \begin{center}
 \begin{tabular}{l r r r r r}
@@ -320,7 +324,7 @@ high.
 
 The normality assumption is a working convenience. Ratings are bounded
 and right-censored near $10.0$ --- there is no rating above $10.0$, and
-my own $9.9$s are de facto truncated draws from whatever unbounded
+a taster's $9.9$s are de facto truncated draws from whatever unbounded
 latent variable they represent. For bounded ratings with potential
 ceiling effects, a Beta-Binomial or ordered-logit model would be more
 principled but would not change the qualitative ranking meaningfully at
@@ -338,9 +342,9 @@ to identify the additional variance components.
 \subsection{Selection in the Underlying Sample}
 
 Finally, the ratings themselves are not independent samples from a
-well-defined population. They reflect my purchase patterns, which are
-non-random --- I buy what I expect to enjoy --- and my tasting context,
-which varies. No amount of statistical machinery fixes that; shrinkage
+well-defined population. They reflect the taster's purchases, which are
+not random --- people buy what they expect to enjoy --- and the context
+of each tasting, which varies. No amount of statistical machinery fixes that; shrinkage
 only addresses the sample-size problem conditional on whatever
 selection process generated the data in the first place.
 
@@ -357,5 +361,10 @@ selection process generated the data in the first place.
     \item Robinson, D. (2017). \textit{Introduction to Empirical Bayes:
         Examples from Baseball Statistics}.
 \end{itemize}
+
+\vfill
+\begin{center}
+    {\small\color{bordeaux} \copyright\ Jure Skarabot \quad\textperiodcentered\quad MMXXVI \quad\textperiodcentered\quad All rights reserved}
+\end{center}
 
 \end{document}

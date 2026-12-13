@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Macedonia",
+    "epithet": "Austerity",
+    "identity": "Against the Odds",
+    "Climate": "Continental Mediterranean; Winkler Region III; cold winters with snow, hot dry summers; significant diurnal variation; 500–700 mm annual rainfall; altitude (150–700 m) moderates summer heat. The Vermio mountains provide continental influence distinguishing Naoussa from lowland Greek regions.",
+    "Soils": "Clay-limestone and sandy-clay over limestone bedrock on the slopes of Mount Vermio. Well-drained but moisture-retentive, supporting dry-farming in most years. Higher-altitude sites on stonier, thinner soils produce the most concentrated wines.",
+    "Principal Varieties": "Xinomavro (defining; literally \"acid-black\" — high tannin, high acidity, translucent colour despite power; compared to Nebbiolo for its combination of structure and transparency); Malagousia (white, revived from near-extinction by Gerovassiliou — aromatic, important but not specific to Naoussa).",
+    "Winemaking": "Extended maceration for Xinomavro (30–60 days at traditional estates); French and Slavonian oak aging (18–36 months for reserve wines). Naoussa PDO requires 100% Xinomavro and minimum 12 months aging. Amyndeon PDO to the west produces lighter Xinomavro at higher altitude, including sparkling.",
+    "Production Structure": "Mix of established estates (Boutari, Kir-Yianni, Thymiopoulos) and emerging small producers. Approximately 40 producers in Naoussa. Total production is modest — the region's significance is qualitative rather than quantitative.",
+    "Historical Position": "Viticulture dates to antiquity — the region was part of the Kingdom of Macedon. Naoussa was among Greece's first appellation-protected regions (1971). The Greek wine quality revolution of the 1990s–2000s reached Macedonia through producers like Thymiopoulos, who demonstrated that Xinomavro could produce world-class wines when treated with the seriousness accorded to Nebbiolo or Pinot Noir.",
+    "world": "Old World",
+    "country": "Greece"
+  },
+  {
+    "name": "Central Otago",
+    "epithet": "Adventure",
+    "identity": "New World Reinvention",
+    "Climate": "Continental — the only continental climate wine region in New Zealand; Winkler Region I; extreme diurnal variation (up to 20°C); frost risk in any month of the growing season; 300–450 mm rainfall; intense UV radiation at 45°S latitude; short growing season.",
+    "Soils": "Schist-derived loess and gravels — ancient metamorphic schist bedrock overlaid by glacial and alluvial deposits. Sub-regions vary: Bannockburn (warm, sheltered, schist terraces), Gibbston (coolest, highest at 400m+), Bendigo (warm, north-facing), Pisa Range (emerging, elevated). Free-draining soils with low fertility.",
+    "Principal Varieties": "Pinot Noir (defining; 80%+ of plantings; vibrant, aromatic, age-worthy — New Zealand's finest expressions); Riesling (small but important; aromatic, precise); Pinot Gris (commercial success); Chardonnay (limited but improving); Gewürztraminer (niche).",
+    "Winemaking": "Burgundian-influenced — whole-cluster fermentation increasing; French oak (typically 20–40% new) for 10–16 months; wild yeast fermentation common at quality tier; gentle extraction; minimal fining and filtration. The region is still experimenting with optimal techniques for its specific conditions.",
+    "Production Structure": "Predominantly small estates — over 130 wineries, most producing under 5,000 cases. No cooperative system. Key producers include Felton Road, Rippon, Mt Difficulty, Burn Cottage, Quartz Reef. Tourism is integral to the business model — the dramatic landscape attracts visitors.",
+    "Historical Position": "First vines planted in the 1860s gold rush era, but modern viticulture began only in the 1980s (Rippon, Gibbston Valley). Central Otago became New Zealand's fastest-growing wine region in the 2000s. Its rapid rise demonstrated that extreme-climate Pinot Noir could achieve international quality, challenging assumptions about New Zealand as a solely maritime wine country.",
+    "world": "New World",
+    "country": "New Zealand"
+  }
+]
