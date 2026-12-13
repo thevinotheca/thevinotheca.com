@@ -39,13 +39,12 @@ h1.title em{font-style:italic;font-weight:400}
 .sample-note{margin-top:22px;max-width:640px}
 .sample-lead{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--bordeaux);line-height:1.3}
 .sample-text{font-size:13px;color:var(--ink-soft);margin-top:6px}
-.sample-links{margin-top:10px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--ink-faint)}
-.sample-links a{text-decoration:none;white-space:nowrap}
-.sample-links .invite{color:var(--bordeaux);font-weight:600;border-bottom:1px solid var(--bordeaux)}
-.sample-links .signin{color:var(--ink-soft);border-bottom:1px solid var(--rule)}
-.sample-links .signin:hover{color:var(--bordeaux);border-bottom-color:var(--bordeaux)}
-.sample-links .sep{color:var(--rule)}
-.sample-links .member{white-space:nowrap}
+.sample-links{margin-top:16px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px}
+.sample-links a{font-size:14px;font-weight:500;letter-spacing:0.02em;text-decoration:none;white-space:nowrap;padding:10px 20px;border:1px solid var(--bordeaux);transition:background 0.15s,color 0.15s}
+.sample-links .invite{background:var(--bordeaux);color:#fff}
+.sample-links .invite:hover{background:var(--bordeaux-dark);border-color:var(--bordeaux-dark)}
+.sample-links .signin{color:var(--bordeaux)}
+.sample-links .signin:hover{background:var(--bordeaux);color:#fff}
 
 .docs-row{
   margin-top:24px;
@@ -315,12 +314,11 @@ footer{
     </div>
   </div>
   <div class="sample-note">
-    <p class="sample-lead">A sample. Sixteen wines, entered to show the book at work.</p>
-    <p class="sample-text">Keep a book of your own. The Chronicle is not yet open to new members; to ask for an invitation when it opens, write to us.</p>
+    <p class="sample-lead">A sample, entered to show the book at work.</p>
+    <p class="sample-text">Keep a book of your own. Codex Vini is under development. For more details, request an invitation.</p>
     <p class="sample-links">
-      <a class="invite" href="mailto:hello@thevinotheca.com?subject=Invitation%20to%20the%20Chronicle">Request an invitation →</a>
-      <span class="sep">·</span>
-      <span class="member">Already invited? <a class="signin" href="https://my.thevinotheca.com/">Sign in →</a></span>
+      <a class="invite" href="mailto:hello@thevinotheca.com?subject=Invitation%20to%20the%20Chronicle">Request an invitation</a>
+      <a class="signin" href="https://my.thevinotheca.com/">Sign in</a>
     </p>
   </div>
   <div class="docs-row">

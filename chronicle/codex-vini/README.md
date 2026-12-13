@@ -4,7 +4,7 @@
 
 An interactive personal wine atlas — wines plotted on a map, filterable by country, region, grape, colour, and rating. A sibling to [The Vineyard Atlas](/library/maps/vineyard-atlas/) and part of [Vinotheca](/), published from this repository.
 
-The page shows a sample of sixteen wines, entered to show the book at work.
+The page shows a sample, entered to show the book at work.
 
 ## Live site
 
@@ -34,7 +34,7 @@ Each wine is tagged with:
 | File | Purpose |
 |---|---|
 | `index.html` | The main app — self-contained HTML + CSS + JS |
-| `wines.json` | The sample of sixteen wines, each as a JSON object |
+| `wines.json` | The sample wines, each as a JSON object |
 | `grape_profiles.json` | One-paragraph reference for each of the 101 TasteRank grape varieties |
 | `region_profiles.json` | Terroir profile (climate, soils, varieties, winemaking, history) for 57 regions, from Soul of Wine |
 | `README.md` | This file |
