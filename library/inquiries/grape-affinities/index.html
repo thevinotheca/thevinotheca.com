@@ -5,19 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grape Affinities — Wine Grape Similarity Network</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vinotheca-base.css">
 <style>
   :root {
-    --wine:         #7B2D26;
-    --wine-dark:    #5A1F1A;
-    --wine-light:   #A04038;
-    --paper:        #FAF6F1;
-    --paper-raised: #FFFDF8;
-    --paper-deep:   #ece4d6;
-    --ink:          #1a1a1a;
-    --ink-soft:     #5a5048;
-    --ink-muted:    #8a7a6e;
-    --border:       #e8e2db;
+    --ink-muted:    var(--ink-faint);
+    --border:       var(--rule-table);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'DM Sans', system-ui, sans-serif; background: var(--paper); }
@@ -33,41 +26,41 @@
   #masthead h1 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--wine); letter-spacing: -0.5px; line-height: 1; margin: 0; }
   #masthead h1 em { font-style: italic; font-weight: 400; }
   #masthead-meta { display: flex; align-items: center; gap: 14px; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
-  #masthead-meta a, #masthead-meta button { color: #888; text-decoration: none; border: none; background: transparent; padding: 0; font: inherit; cursor: pointer; letter-spacing: inherit; text-transform: inherit; border-bottom: 1px solid transparent; padding-bottom: 1px; transition: color .15s, border-color .15s; }
+  #masthead-meta a, #masthead-meta button { color: var(--ink-faint); text-decoration: none; border: none; background: transparent; padding: 0; font: inherit; cursor: pointer; letter-spacing: inherit; text-transform: inherit; border-bottom: 1px solid transparent; padding-bottom: 1px; transition: color .15s, border-color .15s; }
   #masthead-meta a:hover, #masthead-meta button:hover { color: var(--wine); border-bottom-color: var(--wine); }
-  #masthead-meta .divider { color: #ccc; }
+  #masthead-meta .divider { color: var(--rule); }
 
   /* Documentation dropdown — opens below the meta link */
   .docs-dropdown { position: relative; }
   .docs-menu { display: none; position: absolute; right: 0; top: calc(100% + 6px); min-width: 200px; background: var(--paper-raised); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 22px rgba(40,20,10,0.08); z-index: 1200; padding: 6px 0; }
   .docs-menu.is-open { display: block; }
-  #masthead-meta .docs-menu a { display: block; padding: 9px 14px; font-size: 12px; font-weight: 500; color: #333; text-decoration: none; border: none; text-transform: none; letter-spacing: normal; transition: background .12s; }
+  #masthead-meta .docs-menu a { display: block; padding: 9px 14px; font-size: 12px; font-weight: 500; color: var(--ink); text-decoration: none; border: none; text-transform: none; letter-spacing: normal; transition: background .12s; }
   #masthead-meta .docs-menu a:hover { background: var(--paper); color: var(--wine); }
-  #masthead-meta .docs-menu a + a { border-top: 1px solid #f3eee8; }
+  #masthead-meta .docs-menu a + a { border-top: 1px solid var(--rule-table-soft); }
 
   /* LEFT PANEL */
   #panel { background: var(--paper-raised); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
   /* Italic intro line at top of rail (replaces old #panel-header block) */
-  #panel-sub { padding: 14px 18px 12px; border-bottom: 1px solid var(--border); font-size: 11.5px; color: #888; line-height: 1.5; font-style: italic; }
-  #panel-sub strong { color: #5a5a5a; font-weight: 600; font-style: normal; }
+  #panel-sub { padding: 14px 18px 12px; border-bottom: 1px solid var(--border); font-size: 11.5px; color: var(--ink-faint); line-height: 1.5; font-style: italic; }
+  #panel-sub strong { color: var(--ink-soft); font-weight: 600; font-style: normal; }
 
 
 
   #search-box { padding: 10px 18px; }
   #search-input {
-    width: 100%; padding: 9px 12px; border: 1px solid #ddd; border-radius: 7px;
+    width: 100%; padding: 9px 12px; border: 1px solid var(--rule-table); border-radius: 7px;
     font-size: 13px; font-family: 'DM Sans', sans-serif; outline: none; background: var(--paper);
     transition: border-color 0.15s;
   }
   #search-input:focus { border-color: var(--wine); }
-  #search-results { margin-top: 4px; border: 1px solid #eee; border-radius: 7px; background: var(--paper-raised); max-height: 200px; overflow: auto; display: none; }
-  .search-item { padding: 7px 12px; cursor: pointer; font-size: 12px; border-bottom: 1px solid #f5f5f5; display: flex; align-items: center; gap: 8px; }
+  #search-results { margin-top: 4px; border: 1px solid var(--rule-table); border-radius: 7px; background: var(--paper-raised); max-height: 200px; overflow: auto; display: none; }
+  .search-item { padding: 7px 12px; cursor: pointer; font-size: 12px; border-bottom: 1px solid var(--rule-table-soft); display: flex; align-items: center; gap: 8px; }
   .search-item:hover { background: var(--paper); }
   .search-item:last-child { border-bottom: none; }
 
   /* Reset bar */
   #reset-bar {
-    display: none; padding: 8px 18px; background: #fdf6f0; border-bottom: 1px solid #f0e0d0;
+    display: none; padding: 8px 18px; background: var(--wine-tint); border-bottom: 1px solid var(--rule-table);
     align-items: center; gap: 8px;
   }
   #reset-bar.active { display: flex; }
@@ -81,7 +74,7 @@
 
   /* Clusters */
   #clusters { padding: 4px 18px 10px; }
-  .section-label { font-size: 10px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .section-label { font-size: 10px; font-weight: 600; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
   .cluster-item {
     padding: 7px 10px; margin-bottom: 3px; border-radius: 6px; cursor: pointer;
     border: 1.5px solid transparent; transition: all 0.15s; display: flex; align-items: center; gap: 8px;
@@ -89,20 +82,20 @@
   .cluster-item:hover { background: var(--paper); }
   .cluster-item.active { border-color: var(--cc); background: var(--cbg); }
   .cluster-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
-  .cluster-label { font-size: 11.5px; color: #333; flex: 1; line-height: 1.3; }
-  .cluster-count { font-size: 10px; color: #aaa; }
+  .cluster-label { font-size: 11.5px; color: var(--ink); flex: 1; line-height: 1.3; }
+  .cluster-count { font-size: 10px; color: var(--ink-faint); }
 
   /* Detail / list area */
   #detail { flex: 1; overflow-y: auto; overflow-x: hidden; border-top: 1px solid var(--border); padding: 14px 18px; }
   #detail h2 { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--ink); }
-  .detail-meta { display: flex; gap: 12px; font-size: 11px; color: #666; margin: 4px 0 12px; }
+  .detail-meta { display: flex; gap: 12px; font-size: 11px; color: var(--ink-faint); margin: 4px 0 12px; }
   .detail-meta strong { color: var(--wine); }
 
   .profile-row { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
-  .profile-label { width: 76px; font-size: 9.5px; color: #777; text-align: right; flex-shrink: 0; }
+  .profile-label { width: 76px; font-size: 9.5px; color: var(--ink-faint); text-align: right; flex-shrink: 0; }
   .profile-bar-bg { flex: 1; height: 9px; background: #f0ece6; border-radius: 4px; overflow: hidden; }
   .profile-bar { height: 100%; border-radius: 4px; transition: width 0.3s ease; }
-  .profile-val { width: 14px; font-size: 9px; color: #999; text-align: right; }
+  .profile-val { width: 14px; font-size: 9px; color: var(--ink-faint); text-align: right; }
 
   .list-item {
     padding: 5px 8px; margin-bottom: 2px; border-radius: 5px; cursor: pointer;
@@ -110,17 +103,17 @@
   }
   .list-item:hover { background: var(--paper); }
   .list-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-  .list-name { flex: 1; color: #333; }
-  .list-meta { font-size: 9px; color: #aaa; }
-  .list-rank { font-size: 9px; color: #bbb; }
+  .list-name { flex: 1; color: var(--ink); }
+  .list-meta { font-size: 9px; color: var(--ink-faint); }
+  .list-rank { font-size: 9px; color: var(--ink-faint); }
 
   .rank-num { width: 30px; padding-right: 4px; font-size: 10px; color: var(--wine); font-weight: 700; text-align: right; flex-shrink: 0; }
 
   .hint-box {
     margin-top: 16px; padding: 12px; background: var(--paper); border-radius: 8px;
-    font-size: 10.5px; color: #888; line-height: 1.6;
+    font-size: 10.5px; color: var(--ink-faint); line-height: 1.6;
   }
-  .hint-box strong { color: #666; }
+  .hint-box strong { color: var(--ink-soft); }
 
   /* Canvas */
   #canvas { flex: 1; position: relative; overflow: hidden; }
@@ -135,12 +128,12 @@
   }
   #tooltip.visible { display: block; }
   #tooltip .tt-name { font-weight: 700; font-size: 13px; color: var(--ink); }
-  #tooltip .tt-info { font-size: 11px; color: #666; line-height: 1.5; margin-top: 2px; }
+  #tooltip .tt-info { font-size: 11px; color: var(--ink-faint); line-height: 1.5; margin-top: 2px; }
 
   /* Keyboard hint */
   #kbd-hint {
     position: absolute; bottom: 12px; right: 12px;
-    font-size: 10px; color: #bbb; background: rgba(255,255,255,0.8);
+    font-size: 10px; color: var(--ink-faint); background: rgba(255,255,255,0.8);
     padding: 6px 10px; border-radius: 6px;
   }
   kbd { background: #eee; padding: 1px 5px; border-radius: 3px; font-family: 'DM Sans', sans-serif; font-size: 9px; }
@@ -152,12 +145,12 @@
     display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
   }
   .variety-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
-  #detail h2 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #1a1410; letter-spacing: -0.3px; line-height: 1.15; }
+  #detail h2 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--ink); letter-spacing: -0.3px; line-height: 1.15; }
 
   .variety-region {
     font-family: 'DM Sans', sans-serif;
     font-size: 11px;
-    color: #6b5d53;
+    color: var(--ink-faint);
     font-style: italic;
     line-height: 1.45;
     margin-bottom: 10px;
@@ -165,14 +158,14 @@
 
   .variety-meta {
     display: flex; gap: 14px; flex-wrap: wrap;
-    font-size: 10px; color: #8a7d73;
+    font-size: 10px; color: var(--ink-faint);
     text-transform: uppercase; letter-spacing: 0.8px;
     margin-bottom: 14px;
     padding-bottom: 12px;
-    border-bottom: 1px solid #ece5dd;
+    border-bottom: 1px solid var(--rule-table);
   }
   .variety-meta strong {
-    color: #1a1410; font-weight: 600;
+    color: var(--ink); font-weight: 600;
     letter-spacing: 0; text-transform: none; font-size: 11.5px;
   }
   .variety-meta .vm-community {
@@ -185,7 +178,7 @@
     font-family: 'DM Sans', sans-serif;
     font-size: 12.5px;
     line-height: 1.65;
-    color: #2a2420;
+    color: var(--ink);
     margin-bottom: 16px;
     text-align: justify;
     hyphens: auto;
@@ -203,16 +196,16 @@
   /* Decorative rule between narrative and data */
   .soft-rule {
     display: flex; align-items: center; gap: 10px;
-    margin: 8px 0 16px; color: #c5b7ab;
+    margin: 8px 0 16px; color: var(--rule);
   }
   .soft-rule::before, .soft-rule::after {
     content: ''; flex: 1; height: 1px;
-    background: linear-gradient(to right, transparent, #d8ccbf, transparent);
+    background: linear-gradient(to right, transparent, var(--rule), transparent);
   }
   .soft-rule .glyph {
     font-family: 'Cormorant Garamond', serif;
     font-size: 10px; letter-spacing: 2px;
-    color: #a89786; font-style: italic;
+    color: var(--rule); font-style: italic;
   }
 
   /* Neighbor chips — more breathable than the default list-item rows */
@@ -224,16 +217,16 @@
     border: 1px solid var(--border);
     border-radius: 12px;
     font-size: 11px;
-    color: #2a2420;
+    color: var(--ink);
     cursor: pointer;
     transition: all 0.14s ease;
   }
   .nb-chip:hover {
     border-color: var(--wine);
-    background: #fffdfb;
+    background: var(--paper-raised);
   }
   .nb-chip .nb-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
-  .nb-chip .nb-sim { color: #a89786; font-size: 9.5px; margin-left: 2px; }
+  .nb-chip .nb-sim { color: var(--ink-faint); font-size: 9.5px; margin-left: 2px; }
 
   /* Hide the Communities section when a variety is selected, to free space */
   #app.variety-selected #clusters { display: none; }
@@ -242,7 +235,7 @@
   .about-block {
     margin: 0 0 18px;
     padding-bottom: 14px;
-    border-bottom: 1px solid #ece5dd;
+    border-bottom: 1px solid var(--rule-table);
   }
   .about-block .about-eyebrow {
     font-family: 'DM Sans', sans-serif;
@@ -253,28 +246,21 @@
   .about-block h3 {
     font-family: 'Cormorant Garamond', serif;
     font-size: 17px; line-height: 1.2;
-    color: #1a1410; margin-bottom: 8px;
+    color: var(--ink); margin-bottom: 8px;
     letter-spacing: -0.2px; font-weight: 400;
   }
   .about-block p {
     font-family: 'DM Sans', sans-serif;
     font-size: 11.5px; line-height: 1.6;
-    color: #4a4038; margin-bottom: 8px;
+    color: var(--ink-soft); margin-bottom: 8px;
     text-align: justify; hyphens: auto; -webkit-hyphens: auto;
   }
   .about-block p:last-child { margin-bottom: 0; }
-  .about-block em { font-style: italic; color: #6b5d53; }
+  .about-block em { font-style: italic; color: var(--ink-faint); }
 
   /* Footer — attribution and license, always visible */
   /* Standardized atlas footer (matches Vineyard Atlas / Maker Atlas) */
-  #atlas-footer { flex-shrink: 0; border-top: 1px solid var(--border); padding: 14px 18px 14px; background: var(--paper-raised); font-family: 'DM Sans', system-ui, sans-serif; font-size: 11px; line-height: 1.55; color: #888; }
-  .atlas-footer-motto { text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 13px; color: var(--wine); letter-spacing: 0.02em; margin: 0 0 10px; font-style: italic; }
-  .atlas-footer-motto .fleuron { color: #a86259; font-style: normal; margin: 0 6px; font-size: 12px; }
-  .atlas-footer-links { display: flex; flex-wrap: wrap; gap: 3px 12px; justify-content: center; margin: 0 0 10px; }
-  .atlas-footer-links a { color: #888; text-decoration: none; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s; font-size: 11px; }
-  .atlas-footer-links a:hover { color: var(--wine); border-bottom-color: var(--wine); }
-  .atlas-footer-copyright { text-align: center; font-style: italic; font-size: 10.5px; color: #aaa; letter-spacing: 0.04em; margin: 0; }
-
+  #atlas-footer { flex-shrink: 0; margin-top: 0; border-top: 1px solid var(--border); padding: 14px 18px 14px; background: var(--paper-raised); }
   /* Narrow screens — the graph comes first, the rail follows, the page scrolls */
   @media (max-width: 700px) {
     html, body { overflow: visible; height: auto; }
@@ -349,16 +335,19 @@
 
     <div id="detail"></div>
 
-    <footer id="atlas-footer">
-      <p class="atlas-footer-motto">
-        <span class="fleuron">❧</span><em>in vino, cognitio</em><span class="fleuron">❧</span>
-      </p>
-      <p class="atlas-footer-links">
+    <footer id="atlas-footer" class="vt-footer">
+      <div class="vt-footer-motto">
+        <span class="vt-footer-fleuron">❧</span>
+        <span class="vt-footer-motto-text"><em>in vino, cognitio</em></span>
+        <span class="vt-footer-fleuron">❧</span>
+      </div>
+      <div class="vt-footer-links">
         <a href="https://github.com/thevinotheca/thevinotheca.com">GitHub</a>
         <a href="/">Vinotheca</a>
+        <a href="/about/">About</a>
         <a href="mailto:hello@thevinotheca.com">Correspondence</a>
-      </p>
-      <p class="atlas-footer-copyright">© Jure Skarabot · MMXXVI &#183; All rights reserved</p>
+      </div>
+      <div class="vt-footer-rights">© Jure Skarabot · MMXXVI &#183; All rights reserved</div>
     </footer>
   </div>
 
@@ -529,7 +518,7 @@ searchInput.addEventListener('input',()=>{
   searchResults.innerHTML='';searchResults.style.display='block';
   matches.forEach(n=>{
     const el=document.createElement('div');el.className='search-item';
-    el.innerHTML=`<span style="width:8px;height:8px;border-radius:50%;background:${COMM_META[n.community].color};flex-shrink:0"></span><span style="flex:1">${n.id}</span><span style="color:#aaa;font-size:10px">#${n.rank}</span>`;
+    el.innerHTML=`<span style="width:8px;height:8px;border-radius:50%;background:${COMM_META[n.community].color};flex-shrink:0"></span><span style="flex:1">${n.id}</span><span style="color:var(--ink-faint);font-size:10px">#${n.rank}</span>`;
     el.addEventListener('click',()=>{selectNode(n);searchInput.value='';searchResults.style.display='none';});
     searchResults.appendChild(el);
   });
@@ -576,7 +565,7 @@ nodeG.filter(d=>d.rank<=30).append('text').text(d=>d.id)
   .attr('text-anchor','middle').attr('dy',d=>-rScale(d.tr)-5)
   .attr('font-size',d=>d.rank<=8?12:d.rank<=18?10:8.5)
   .attr('font-weight',d=>d.rank<=10?700:500)
-  .attr('fill','#2a2a2a').attr('font-family',"'DM Sans', sans-serif").attr('pointer-events','none');
+  .attr('fill','#1F1A16').attr('font-family',"'DM Sans', sans-serif").attr('pointer-events','none');
 
 simulation.on('tick',()=>{
   link.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
@@ -664,7 +653,7 @@ function updateVisuals(){
     if(show&&d.rank>30&&!sel.select('.dyn').node()){
       sel.append('text').attr('class','dyn').text(d.id)
         .attr('text-anchor','middle').attr('dy',-rScale(d.tr)-5)
-        .attr('font-size',9).attr('font-weight',500).attr('fill','#2a2a2a')
+        .attr('font-size',9).attr('font-weight',500).attr('fill','#1F1A16')
         .attr('font-family',"'DM Sans', sans-serif").attr('pointer-events','none')
         .attr('opacity',0).transition().duration(250).attr('opacity',1);
     }
@@ -767,7 +756,7 @@ function renderDetail(){
     let html=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
       <span style="width:12px;height:12px;border-radius:3px;background:${m.color}"></span>
       <h2 style="font-size:14px;font-family:'DM Sans';font-weight:600">${m.label}</h2></div>
-      <p style="font-size:11px;color:#888;margin-bottom:10px">${cn.length} varieties</p>`;
+      <p style="font-size:11px;color:var(--ink-faint);margin-bottom:10px">${cn.length} varieties</p>`;
     cn.forEach(n=>{
       html+=`<div class="list-item" data-nid="${n.id}"><span class="list-dot" style="background:${m.color}"></span><span class="list-name">${n.id}</span><span class="list-meta" style="text-transform:capitalize">${n.type}</span><span class="list-rank">#${n.rank}</span></div>`;
     });

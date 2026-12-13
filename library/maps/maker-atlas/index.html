@@ -12,22 +12,14 @@
   <!-- Typography: editorial serifs in keeping with the Vinotheca register -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English+SC&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/vinotheca-base.css" />
 
   <style>
     /* The Maker Atlas — viewer prototype
        Sibling-volume register to the Vineyard Atlas. */
 
     :root {
-      --paper:        #FAF6F1;
-      --paper-deep:   #ece4d6;
-      --paper-raised: #FFFDF8;
-      --ink:          #2a2520;
-      --ink-soft:     #5a5048;
-      --rule:         #c8bca8;
-      --wine:         #7B2D26;
-      --wine-dark:    #5A1F1A;
-      --wine-light:   #A04038;
       --pin-shadow:   rgba(123, 45, 38, 0.35);
     }
 
@@ -62,7 +54,7 @@
     .masthead-eyebrow {
       font-family: 'EB Garamond', serif;
       font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--ink-soft); font-weight: 500; margin: 0;
+      color: var(--ink-faint); font-weight: 500; margin: 0;
     }
 
     .masthead-title {
@@ -93,7 +85,7 @@
     .filter-rail {
       padding: 24px 22px;
       border-right: 1px solid var(--rule);
-      background: #ffffff;
+      background: var(--paper-raised);
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -106,59 +98,6 @@
       margin-top: 24px;
       padding-top: 18px;
       border-top: 1px solid var(--rule);
-      font-family: 'EB Garamond', Georgia, serif;
-      font-size: 13px; line-height: 1.55;
-      color: var(--ink-soft);
-    }
-
-    .atlas-footer-motto {
-      text-align: center;
-      font-family: 'Cormorant Garamond', serif; font-style: italic;
-      color: var(--wine); font-size: 14px;
-      letter-spacing: 0.04em;
-      margin: 0 0 14px;
-    }
-
-    .atlas-footer-motto .fleuron {
-      color: var(--wine-light);
-      font-style: normal;
-      margin: 0 8px;
-    }
-
-    .atlas-footer-links {
-      display: flex; flex-wrap: wrap;
-      gap: 4px 14px;
-      justify-content: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 13px; letter-spacing: 0.02em;
-      margin: 0 0 14px;
-    }
-
-    .atlas-footer-links a {
-      color: var(--ink-soft);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: color .15s, border-color .15s;
-    }
-
-    .atlas-footer-links a:hover {
-      color: var(--wine);
-      border-bottom-color: var(--wine);
-    }
-
-    .atlas-footer-disclaimer {
-      font-family: 'Cormorant Garamond', serif; font-style: italic;
-      font-size: 12.5px; color: var(--ink-soft);
-      text-align: center; line-height: 1.5;
-      margin: 0 0 12px;
-    }
-
-    .atlas-footer-copyright {
-      text-align: center;
-      font-family: 'Cormorant Garamond', serif; font-style: italic;
-      font-size: 12px; color: var(--ink-soft);
-      letter-spacing: 0.06em;
-      margin: 0;
     }
 
     .filter-rail-coverage {
@@ -177,7 +116,7 @@
     .filter-group-label {
       font-family: 'Cormorant Garamond', serif;
       font-size: 12px; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--ink-soft);
+      text-transform: uppercase; color: var(--ink-faint);
       margin: 0 0 8px; font-weight: 600;
     }
 
@@ -188,7 +127,7 @@
       background: var(--paper);
       border: 1px solid var(--rule); border-radius: 0;
       appearance: none; cursor: pointer;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%235a5048' fill='none' stroke-width='1'/></svg>");
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%233A332C' fill='none' stroke-width='1'/></svg>");
       background-repeat: no-repeat; background-position: right 10px center;
       padding-right: 28px;
     }
@@ -217,7 +156,7 @@
       position: absolute; left: 0; right: 0; top: 100%;
       margin-top: 2px;
       max-height: 280px; overflow-y: auto;
-      background: #ffffff;
+      background: var(--paper-raised);
       border: 1px solid var(--rule);
       z-index: 1100;
     }
@@ -241,14 +180,14 @@
 
     .filter-search-result .result-meta {
       display: block; font-size: 12px;
-      font-style: italic; color: var(--ink-soft);
+      font-style: italic; color: var(--ink-faint);
       margin-top: 1px;
     }
 
     .filter-search-empty {
       padding: 10px;
       font-family: 'Cormorant Garamond', serif; font-style: italic;
-      font-size: 13px; color: var(--ink-soft);
+      font-size: 13px; color: var(--ink-faint);
       text-align: center;
     }
 
@@ -282,10 +221,10 @@
     .leaflet-control-attribution {
       background: rgba(245, 239, 230, 0.85) !important;
       font-family: 'EB Garamond', Georgia, serif !important;
-      font-size: 11px !important; color: var(--ink-soft) !important;
+      font-size: 11px !important; color: var(--ink-faint) !important;
     }
 
-    .leaflet-control-attribution a { color: var(--ink-soft) !important; }
+    .leaflet-control-attribution a { color: var(--ink-faint) !important; }
 
     .estate-pin {
       width: 14px; height: 14px;
@@ -307,7 +246,7 @@
       width: 420px; max-width: 90vw;
       background: var(--paper);
       border-left: 1px solid var(--rule);
-      box-shadow: -4px 0 24px rgba(42, 37, 32, 0.06);
+      box-shadow: -4px 0 24px rgba(31, 26, 22, 0.06);
       transform: translateX(100%);
       transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
       overflow-y: auto; z-index: 1000;
@@ -331,7 +270,7 @@
     .entry-meta-top {
       font-family: 'Cormorant Garamond', serif;
       font-size: 12px; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--ink-soft);
+      text-transform: uppercase; color: var(--ink-faint);
       margin: 0 0 8px;
     }
 
@@ -357,7 +296,7 @@
     .entry-label {
       font-family: 'Cormorant Garamond', serif;
       font-size: 11px; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--ink-soft);
+      text-transform: uppercase; color: var(--ink-faint);
       margin: 0 0 4px; font-weight: 600;
     }
 
@@ -380,7 +319,7 @@
 
     .entry-founded-note {
       font-family: 'Cormorant Garamond', serif; font-style: italic;
-      font-size: 14px; color: var(--ink-soft); margin-top: 4px;
+      font-size: 14px; color: var(--ink-faint); margin-top: 4px;
     }
 
     @media (max-width: 720px) {
@@ -485,16 +424,19 @@
 
     <div class="filter-rail-spacer"></div>
 
-    <footer class="atlas-footer">
-      <p class="atlas-footer-motto">
-        <span class="fleuron">❧</span><em>in vino, cognitio</em><span class="fleuron">❧</span>
-      </p>
-      <p class="atlas-footer-links">
+    <footer class="vt-footer atlas-footer">
+      <div class="vt-footer-motto">
+        <span class="vt-footer-fleuron">❧</span>
+        <span class="vt-footer-motto-text"><em>in vino, cognitio</em></span>
+        <span class="vt-footer-fleuron">❧</span>
+      </div>
+      <div class="vt-footer-links">
         <a href="https://github.com/thevinotheca/thevinotheca.com">GitHub</a>
         <a href="/">Vinotheca</a>
+        <a href="/about/">About</a>
         <a href="mailto:hello@thevinotheca.com">Correspondence</a>
-      </p>
-      <p class="atlas-footer-copyright">© Jure Skarabot · MMXXVI &#183; All rights reserved</p>
+      </div>
+      <div class="vt-footer-rights">© Jure Skarabot · MMXXVI &#183; All rights reserved</div>
     </footer>
   </aside>
 

@@ -5,26 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Soul of Wine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=EB+Garamond&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vinotheca-base.css">
   <style>
     :root {
-      --wine: #7B2D26;
-      --wine-dark: #5A1F1A;
-      --wine-light: #A04038;
-      --cream: #FAF6F1;
-      --paper-raised: #FFFDF8;
-      --parchment: #F2EBE0;
-      --ink: #1A1A1A;
-      --ink-light: #4A4A4A;
-      --ink-muted: #7A7A7A;
-      --border: #E0D8CC;
+      --cream: var(--paper);
+      --parchment: var(--paper-deep);
+      --ink-light: var(--ink-soft);
+      --ink-muted: var(--ink-faint);
+      --border: var(--rule);
       --white: #FFFFFF;
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { font-size: 16px; scroll-behavior: smooth; }
     body {
-      font-family: 'Source Sans 3', 'Georgia', serif;
+      font-family: 'DM Sans', 'Georgia', serif;
       background: var(--cream);
       color: var(--ink);
       line-height: 1.7;
@@ -76,7 +72,7 @@
       pointer-events: none;
     }
     .hero-overline {
-      font-family: 'Source Sans 3', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 0.75rem; font-weight: 600;
       letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--wine);
@@ -98,7 +94,7 @@
       color: var(--wine);
     }
     .hero-subtitle {
-      font-family: 'Source Sans 3', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 1.15rem; font-weight: 300;
       color: var(--ink-light);
       max-width: 44ch;
@@ -112,7 +108,7 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 0.6rem 1.2rem;
-      font-family: 'Source Sans 3', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 0.85rem; color: var(--ink-muted);
       opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
     }
@@ -141,7 +137,7 @@
     .container { max-width: 860px; margin: 0 auto; }
     .container-wide { max-width: 1100px; margin: 0 auto; }
     .section-label {
-      font-family: 'Source Sans 3', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 0.7rem; font-weight: 600;
       letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--wine);
@@ -317,7 +313,7 @@
       padding: 0.55rem 1.3rem;
       background: var(--wine);
       color: var(--white);
-      font-family: 'Source Sans 3', sans-serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 0.85rem; font-weight: 500;
       text-decoration: none;
       border-radius: 6px;
@@ -366,48 +362,10 @@
       font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5;
     }
 
-    /* ── FOOTER ── */
-    footer {
+    /* ── FOOTER ── the outer box only; the footer itself is in /vinotheca-base.css */
+    .vt-footer {
+      margin-top: 0;
       padding: 3rem 2rem 2.5rem;
-      text-align: center;
-      border-top: 1px solid var(--border);
-    }
-    footer .motto {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.35rem;
-      font-weight: 400;
-      color: var(--wine);
-      letter-spacing: 0.01em;
-      margin-bottom: 1.4rem;
-    }
-    footer hr.rule {
-      border: none;
-      border-top: 1px solid var(--border);
-      max-width: 680px;
-      margin: 0 auto 1.3rem;
-    }
-    footer .links {
-      display: flex; justify-content: center; align-items: center;
-      gap: 1.9rem; flex-wrap: wrap; margin-bottom: 1.4rem;
-      font-size: 0.7rem; letter-spacing: 0.18em;
-      text-transform: uppercase; font-weight: 500;
-    }
-    footer .links a {
-      color: var(--ink-light);
-      text-decoration: none;
-      transition: color 0.15s;
-    }
-    footer .links a:hover {
-      color: var(--wine);
-      text-decoration: none;
-    }
-    footer .copyright {
-      font-size: 0.65rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      font-weight: 500;
-      color: var(--ink-muted);
     }
 
     /* ── RESPONSIVE ── */
@@ -673,15 +631,19 @@
 </section>
 
 <!-- ── FOOTER ── -->
-<footer>
-  <div class="motto">❧ <em>in vino, cognitio</em> ❧</div>
-  <hr class="rule" />
-  <nav class="links">
-    <a href="https://github.com/thevinotheca/thevinotheca.com" target="_blank" rel="noopener">GitHub</a>
+<footer class="vt-footer">
+  <div class="vt-footer-motto">
+    <span class="vt-footer-fleuron">❧</span>
+    <span class="vt-footer-motto-text"><em>in vino, cognitio</em></span>
+    <span class="vt-footer-fleuron">❧</span>
+  </div>
+  <div class="vt-footer-links">
+    <a href="https://github.com/thevinotheca/thevinotheca.com">GitHub</a>
     <a href="/">Vinotheca</a>
+    <a href="/about/">About</a>
     <a href="mailto:hello@thevinotheca.com">Correspondence</a>
-  </nav>
-  <div class="copyright">© Jure Skarabot · MMXXVI &#183; All rights reserved</div>
+  </div>
+  <div class="vt-footer-rights">© Jure Skarabot · MMXXVI &#183; All rights reserved</div>
 </footer>
 
 </body>

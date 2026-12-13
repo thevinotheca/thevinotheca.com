@@ -5,20 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Codex Vinitorum — A Personal Record of Winemakers</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vinotheca-base.css">
 <style>
   :root {
-    --paper: #FAF6F1;
-    --paper-raised: #FFFDF8;
-    --paper-deep: #F4EEE3;
-    --wine: #7B2D26;
-    --wine-light: #A04038;
-    --wine-dark: #5B1A2D;
-    --ink: #2A2520;
-    --ink-soft: #4A4338;
-    --ink-muted: #8C8275;
-    --border: #DDD4C5;
-    --border-soft: #EAE3D4;
+    --ink-muted: var(--ink-faint);
+    --border: var(--rule-table);
+    --border-soft: var(--rule-table-soft);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--paper); color: var(--ink); font-family: 'EB Garamond', Georgia, serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
@@ -182,7 +175,7 @@
       -webkit-overflow-scrolling: touch;
       background-image:
         linear-gradient(to top, var(--paper-raised), var(--paper-raised)),
-        linear-gradient(to top, rgba(42, 37, 32, 0.10), rgba(42, 37, 32, 0));
+        linear-gradient(to top, rgba(31, 26, 22, 0.10), rgba(31, 26, 22, 0));
       background-position: bottom center, bottom center;
       background-repeat: no-repeat;
       background-size: 100% 30px, 100% 30px;
@@ -217,11 +210,6 @@
   .combo-row .combo-label { color: var(--ink-soft); display: flex; align-items: baseline; gap: 8px; }
   .combo-row .combo-fleurons { color: var(--wine-light); letter-spacing: 2px; }
   .combo-row .combo-count { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--ink-muted); text-align: right; }
-
-  /* Footer */
-  footer { margin-top: 96px; padding-top: 32px; text-align: center; border-top: 1px solid var(--border-soft); }
-  footer .motto { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; color: var(--wine-light); font-size: 16px; letter-spacing: 0.05em; margin-bottom: 16px; }
-  footer .copy { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; color: var(--ink-muted); font-size: 13px; letter-spacing: 0.03em; }
 
   /* Pointer-type hints */
   .hint-touch { display: none; }
@@ -399,9 +387,19 @@
     </div>
   </section>
 
-  <footer>
-    <div class="motto">❧ <em>in vino, cognitio</em> ❧</div>
-    <div class="copy">© Jure Skarabot · MMXXVI &#183; All rights reserved</div>
+  <footer class="vt-footer">
+    <div class="vt-footer-motto">
+      <span class="vt-footer-fleuron">❧</span>
+      <span class="vt-footer-motto-text"><em>in vino, cognitio</em></span>
+      <span class="vt-footer-fleuron">❧</span>
+    </div>
+    <div class="vt-footer-links">
+      <a href="https://github.com/thevinotheca/thevinotheca.com">GitHub</a>
+      <a href="/">Vinotheca</a>
+      <a href="/about/">About</a>
+      <a href="mailto:hello@thevinotheca.com">Correspondence</a>
+    </div>
+    <div class="vt-footer-rights">© Jure Skarabot · MMXXVI &#183; All rights reserved</div>
   </footer>
 </div>
 
