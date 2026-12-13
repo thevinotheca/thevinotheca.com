@@ -83,6 +83,7 @@
 
 .vt-footer-links {
   margin-bottom: 24px;
+  text-wrap: balance;
 }
 
 .vt-footer-links a {
@@ -104,6 +105,7 @@
   font-size: 11px;
   letter-spacing: 0.25em;
   color: var(--ink-faint);
+  text-wrap: balance;
 }
 
 /* In a narrow side rail the same footer is set closer, and its lines break evenly. */
