@@ -7,13 +7,16 @@ and move the PDF to ../docs/.
 
 The portraits are read from layer1_narratives.json, which holds the text of
 each region's portrait as four paragraphs, word for word as first published.
-The one-word identities, the identity clusters, the countries and the order
-come from ../data/identity_pca.json.
+The one-word identities, the countries and the order come from
+../data/identity_pca.json. The identity cluster is the expert assignment in
+../data/regions.json, the one the Region Affinities tool shows; the model's own
+partition in identity_pca.json differs from it for Nahe and Sonoma.
 """
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IDENTITY = os.path.join(HERE, '..', 'data', 'identity_pca.json')
+REGIONS = os.path.join(HERE, '..', 'data', 'regions.json')
 NARRATIVES = os.path.join(HERE, 'layer1_narratives.json')
 OUT = os.path.join(HERE, 'layer1-descriptions.tex')
 
@@ -33,6 +36,8 @@ def tex(s):
 def main():
     by_name = {p['name']: p for p in json.load(open(NARRATIVES, encoding='utf-8'))}
     identity = json.load(open(IDENTITY, encoding='utf-8'))
+    expert = {r['region']: r['cluster']
+              for r in json.load(open(REGIONS, encoding='utf-8'))['regions']}
 
     rows = []
     for r in identity:
@@ -41,7 +46,7 @@ def main():
             sys.exit('no portrait for %s' % r['name'])
         if len(p['paragraphs']) != 4:
             sys.exit('a portrait is not four paragraphs: %s' % r['name'])
-        p['epithet'], p['identity'] = r['metaphor'], r['cluster']
+        p['epithet'], p['identity'] = r['metaphor'], expert[r['name']]
         rows.append((0 if r['world'] == 'Old' else 1, r['country'], r['name'], r, p))
     if len(by_name) != len(rows):
         sys.exit('a portrait has no region in the analysis data')

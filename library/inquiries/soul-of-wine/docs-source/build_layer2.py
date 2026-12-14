@@ -8,8 +8,10 @@ and move the PDF to ../docs/.
 The profiles are read from the region data the site already carries
 (chronicle/codex-vini/region_profiles.json), with the two regions that file
 lacks taken from layer2_supplement.json. The one-word identities and the
-order come from ../data/identity_pca.json, which also governs the identity
-cluster where the carried profile disagrees. CORRECTIONS restores letters the
+order come from ../data/identity_pca.json. The identity cluster is the expert
+assignment in ../data/regions.json, the one the Region Affinities tool shows;
+the model's own partition in identity_pca.json differs from it for Nahe and
+Sonoma. CORRECTIONS restores letters the
 carried data lost; each is listed so that it can be checked.
 """
 import json, os, re, sys
@@ -18,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..', '..', '..'))
 PROFILES = os.path.join(ROOT, 'chronicle', 'codex-vini', 'region_profiles.json')
 IDENTITY = os.path.join(HERE, '..', 'data', 'identity_pca.json')
+REGIONS = os.path.join(HERE, '..', 'data', 'regions.json')
 SUPPLEMENT = os.path.join(HERE, 'layer2_supplement.json')
 OUT = os.path.join(HERE, 'layer2-descriptions.tex')
 
@@ -55,6 +58,8 @@ def main():
     profiles += json.load(open(SUPPLEMENT, encoding='utf-8'))
     by_name = {p['name']: p for p in profiles}
     identity = json.load(open(IDENTITY, encoding='utf-8'))
+    expert = {r['region']: r['cluster']
+              for r in json.load(open(REGIONS, encoding='utf-8'))['regions']}
 
     for region, old, new in CORRECTIONS:
         p, hits = by_name[region], 0
@@ -74,11 +79,7 @@ def main():
             sys.exit('no profile for %s' % r['name'])
         if p['epithet'] != r['metaphor']:
             sys.exit('the word disagrees for %s' % r['name'])
-        if p['identity'] != r['cluster']:
-            # The analysis output governs; the carried profile is behind it.
-            print('cluster taken from the analysis for %s: %s (profile says %s)'
-                  % (r['name'], r['cluster'], p['identity']))
-            p['identity'] = r['cluster']
+        p['identity'] = expert[r['name']]
         rows.append((0 if r['world'] == 'Old' else 1, r['country'], r['name'], r, p))
     rows.sort(key=lambda x: x[:3])
     n, countries = len(rows), len({x[1] for x in rows})

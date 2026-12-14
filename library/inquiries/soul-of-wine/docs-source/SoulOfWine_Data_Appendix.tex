@@ -85,14 +85,14 @@ All 59 regions with the six identity D-scores ($D_1$--$D_6$ on $-2$ to $+2$ scal
 58 & Walla Walla          & USA      & Community             & $+1$ & $-1$ & $-1$ & $-2$ & $+1$ & $+1$ \\
 \midrule
 \multicolumn{10}{l}{\textbf{New World Reinvention} (12 regions)} \\
-36 & Catalonia            & Spain     & Identity             & $-1$ & $+1$ & $-2$ & $+1$ & $+2$ & $+1$ \\
-46 & Central Otago        & NZ        & Adventure            & $-1$ & $+1$ & $-1$ & $+1$ & $+1$ & $0$  \\
-51 & Columbia Valley      & USA       & Determination        & $-1$ & $+1$ & $-1$ & $+1$ & $+1$ & $+2$ \\
-52 & Finger Lakes         & USA       & Conviction           & $-1$ & $+1$ & $-1$ & $+1$ & $+1$ & $0$  \\
-40 & Mendoza              & Argentina & Reinvention          & $-1$ & $0$  & $-2$ & $0$  & $+1$ & $+1$ \\
-53 & Napa Valley          & USA       & Ambition             & $-2$ & $0$  & $-1$ & $-1$ & $+2$ & $+1$ \\
-54 & Paso Robles          & USA       & Independence         & $-1$ & $0$  & $-2$ & $+1$ & $+1$ & $+1$ \\
-41 & Patagonia            & Argentina & Extremity            & $0$  & $+2$ & $-2$ & $+1$ & $+2$ & $0$  \\
+36 & Catalonia            & Spain     & Identity             & $-1$ & $0$  & $-1$ & $+1$ & $+2$ & $+1$ \\
+46 & Central Otago        & NZ        & Adventure            & $-1$ & $+1$ & $-2$ & $+1$ & $+1$ & $+1$ \\
+51 & Columbia Valley      & USA       & Determination        & $-1$ & $+1$ & $-1$ & $0$  & $+1$ & $+2$ \\
+52 & Finger Lakes         & USA       & Conviction           & $-1$ & $+1$ & $-1$ & $+1$ & $+1$ & $+1$ \\
+40 & Mendoza              & Argentina & Reinvention          & $-2$ & $0$  & $-2$ & $+1$ & $+2$ & $+1$ \\
+53 & Napa Valley          & USA       & Ambition             & $-2$ & $0$  & $-1$ & $+1$ & $+1$ & $+1$ \\
+54 & Paso Robles          & USA       & Independence         & $-1$ & $0$  & $-1$ & $+2$ & $+1$ & $+1$ \\
+41 & Patagonia            & Argentina & Extremity            & $-1$ & $+2$ & $-2$ & $+1$ & $+1$ & $+1$ \\
 31 & Sicily               & Italy     & Resurrection         & $-1$ & $+1$ & $-2$ & $+1$ & $+1$ & $+1$ \\
 49 & Stellenbosch         & S. Africa & Aspiration           & $-1$ & $0$  & $-1$ & $+1$ & $+1$ & $+1$ \\
 50 & Swartland            & S. Africa & Rebellion            & $-1$ & $+1$ & $-2$ & $+1$ & $+2$ & $+1$ \\
@@ -105,7 +105,7 @@ All 59 regions with the six identity D-scores ($D_1$--$D_6$ on $-2$ to $+2$ scal
 11 & Ch\^ateauneuf-du-Pape & France  & Family                & $-1$ & $0$  & $+2$ & $-2$ & $-1$ & $+1$ \\
 5  & Dalmatian Coast      & Croatia  & Tranquility           & $+2$ & $-2$ & $+1$ & $-1$ & $-2$ & $+2$ \\
 19 & Pfalz                & Germany  & Generosity            & $-1$ & $-2$ & $+1$ & $-1$ & $-1$ & $+1$ \\
-39 & Rioja                & Spain    & Patience              & $-1$ & $0$  & $+2$ & $-1$ & $-1$ & $+1$ \\
+39 & Rioja                & Spain    & Patience              & $-1$ & $0$  & $+2$ & $-1$ & $-2$ & $0$  \\
 \midrule
 \multicolumn{10}{l}{\textbf{Against the Odds} (10 regions)} \\
 42 & Barossa Valley       & Australia & Fortitude            & $+1$ & $+2$ & $+1$ & $0$  & $0$  & $+1$ \\
@@ -147,10 +147,10 @@ The terroir partition is fully model-derived: Layer 2 TF-IDF $\rightarrow$ PCA (
 Douro, Catalonia, Galicia, Ribera del Duero, Rioja, Mendoza.
 
 \item[Southern Hemisphere \& International (12).] Top terms: \emph{zealand, new zealand, australia.}\\
-Alto Adige, Patagonia, Barossa Valley, Hunter Valley, Margaret River, Maipo Valley, Central Otago, Hawke's Bay, Marlborough, Stellenbosch, Swartland, Napa Valley.
+Alto Adige, Patagonia, Barossa Valley, Hunter Valley, Margaret River, Maipo Valley, Central Otago, Hawke's Bay, Marlborough, Stellenbosch, Columbia Valley, Finger Lakes.
 
 \item[American West Coast (7).] Top terms: \emph{ava, wineries, california.}\\
-Columbia Valley, Paso Robles, Santa Barbara, Santa Cruz Mountains, Sonoma, Walla Walla, Willamette Valley.
+Napa Valley, Paso Robles, Santa Barbara, Santa Cruz Mountains, Sonoma, Walla Walla, Willamette Valley.
 
 \item[French Viticultural (10).] Top terms: \emph{france, c\^ote, de.}\\
 Alsace, Beaujolais, Bordeaux, Burgundy, Champagne, Ch\^ateauneuf-du-Pape, Jura, Loire, Northern Rh\^one, Provence.
@@ -162,7 +162,7 @@ Baden, Mosel, Nahe, Pfalz, Rheingau.
 Kamptal, Wachau, Wagram.
 
 \item[Mediterranean \& Volcanic (16).] Top terms: \emph{italy, di, indigenous.}\\
-Steiermark, Dalmatian Coast, Macedonia, Santorini, Tokaj, Campania, Etna, Friuli-Venezia Giulia, Liguria, Piedmont, Sardinia, Sicily, Tuscany, Veneto, Gori\v{s}ka Brda, Finger Lakes.
+Steiermark, Dalmatian Coast, Macedonia, Santorini, Tokaj, Campania, Etna, Friuli-Venezia Giulia, Liguria, Piedmont, Sardinia, Sicily, Tuscany, Veneto, Gori\v{s}ka Brda, Swartland.
 \end{description}
 
 \section*{D.4 Identity $\times$ Terroir Contingency Table}
@@ -174,12 +174,12 @@ The full $6 \times 7$ contingency table $\{n_{ij}\}$ counting regions in each (i
 \toprule
  & Iber.\ & S.Hem. & Am.W. & Fre. & Ger. & Aus. & Med. & $a_i$ \\
 \midrule
-Old World Interior      & 1 & 0 & 1 & 1 & 1 & 0 & 6  & 10 \\
+Old World Interior      & 1 & 0 & 1 & 2 & 3 & 0 & 4  & 11 \\
 Outward Ease            & 0 & 1 & 1 & 2 & 0 & 0 & 1  & 5  \\
-New World Reinvention   & 2 & 5 & 1 & 0 & 0 & 0 & 4  & 12 \\
+New World Reinvention   & 2 & 5 & 2 & 0 & 0 & 0 & 2  & 11 \\
 Old World Exterior      & 1 & 0 & 0 & 3 & 2 & 0 & 1  & 7  \\
 Against the Odds        & 2 & 2 & 0 & 1 & 0 & 1 & 4  & 10 \\
-The Moderates           & 0 & 4 & 4 & 3 & 2 & 2 & 0  & 15 \\
+The Moderates           & 0 & 4 & 3 & 2 & 0 & 2 & 4  & 15 \\
 \midrule
 $b_j$                   & 6 & 12 & 7 & 10 & 5 & 3 & 16 & \textbf{59} \\
 \bottomrule
@@ -187,6 +187,8 @@ $b_j$                   & 6 & 12 & 7 & 10 & 5 & 3 & 16 & \textbf{59} \\
 \end{center}
 
 Test statistics on this table: $\chi^2 = 38.776$, $\mathrm{df} = 30$, $p = 0.131$. $\mathrm{ARI} = 0.023$.
+
+The table shows the model's own partition, on which the statistics are computed. It differs from the expert assignment used elsewhere in these documents for two regions: the model places Nahe in Old World Interior and Sonoma in The Moderates. On the expert assignment the figures are $\chi^2 = 34.651$, $p = 0.256$, and $\mathrm{ARI} = 0.014$; the conclusion of independence is unchanged.
 
 \section*{D.5 Per-Cluster Silhouette Breakdown}
 Mean silhouette score per cluster, with cluster size in parentheses. The overall identity silhouette is $S_I = 0.3029$; the overall terroir silhouette is $S_T = 0.2457$.
