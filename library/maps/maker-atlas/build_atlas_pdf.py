@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from collections import defaultdict
@@ -54,17 +55,51 @@ from reportlab.platypus import (
 )
 
 # ---------------------------------------------------------------------------
-# Fonts — DejaVu Sans matches the Vineyard Atlas's sans-serif register and
-# carries full Unicode coverage for diacritics in estate names (Méo-Camuzet,
-# von Hövel, Trimbach, Quinta do Vesúvio, Simčič, Saša, etc.).
+# Fonts — Latin Modern Roman, the face of every other Vinotheca document. It
+# carries the diacritics in estate names (Méo-Camuzet, von Hövel, Quinta do
+# Vesúvio, Simčič, Saša, etc.).
 # ---------------------------------------------------------------------------
 
-FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
+LM_DIR = "/usr/share/texmf/fonts/opentype/public/lm"
 
-pdfmetrics.registerFont(TTFont("Atlas", str(FONT_DIR / "DejaVuSans.ttf")))
-pdfmetrics.registerFont(TTFont("Atlas-Bold", str(FONT_DIR / "DejaVuSans-Bold.ttf")))
-pdfmetrics.registerFont(TTFont("Atlas-Italic", str(FONT_DIR / "DejaVuSans-Oblique.ttf")))
-pdfmetrics.registerFont(TTFont("Atlas-BoldItalic", str(FONT_DIR / "DejaVuSans-BoldOblique.ttf")))
+def latin_modern(face):
+    """Path to a TrueType copy of Latin Modern Roman, the face of every other
+    Vinotheca document. TeX Live ships it as OpenType (CFF), which ReportLab
+    cannot embed, so a TrueType copy is made once and kept beside the system
+    temporary files. `face` is regular, bold, italic or bolditalic."""
+    import tempfile
+    from fontTools.pens.cu2quPen import Cu2QuPen
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+    from fontTools.ttLib import TTFont as FTFont, newTable
+    src = os.path.join(LM_DIR, f"lmroman10-{face}.otf")
+    if not os.path.exists(src):
+        raise FileNotFoundError(f"Required font missing: {src}\nInstall with: sudo apt-get install fonts-lmodern")
+    out = os.path.join(tempfile.gettempdir(), f"vinotheca-lmroman10-{face}.ttf")
+    if os.path.exists(out):
+        return out
+    f = FTFont(src)
+    order, glyphs = f.getGlyphOrder(), f.getGlyphSet()
+    glyf = newTable("glyf"); glyf.glyphOrder = order; glyf.glyphs = {}
+    for name in order:
+        pen = TTGlyphPen(glyphs)
+        glyphs[name].draw(Cu2QuPen(pen, 1.0, reverse_direction=True))
+        glyf.glyphs[name] = pen.glyph()
+    f["glyf"] = glyf; f["loca"] = newTable("loca"); del f["CFF "]
+    m = f["maxp"]; m.tableVersion = 0x00010000
+    for a in ("maxTwilightPoints", "maxStorage", "maxFunctionDefs", "maxInstructionDefs",
+              "maxStackElements", "maxSizeOfInstructions", "maxComponentElements", "maxPoints",
+              "maxContours", "maxCompositePoints", "maxCompositeContours", "maxComponentDepth"):
+        setattr(m, a, 0)
+    m.maxZones = 1
+    f["head"].indexToLocFormat = 0; f.sfntVersion = "\x00\x01\x00\x00"
+    p = f["post"]; p.formatType = 2.0; p.extraNames = []; p.mapping = {}; p.glyphOrder = order
+    f.save(out)
+    return out
+
+pdfmetrics.registerFont(TTFont("Atlas", latin_modern("regular")))
+pdfmetrics.registerFont(TTFont("Atlas-Bold", latin_modern("bold")))
+pdfmetrics.registerFont(TTFont("Atlas-Italic", latin_modern("italic")))
+pdfmetrics.registerFont(TTFont("Atlas-BoldItalic", latin_modern("bolditalic")))
 pdfmetrics.registerFontFamily(
     "Atlas",
     normal="Atlas",
@@ -79,7 +114,8 @@ pdfmetrics.registerFontFamily(
 # bands. Body copy is near-black; secondary metadata is mid-grey.
 # ---------------------------------------------------------------------------
 
-WINE = colors.HexColor("#7a1e2d")        # accent — chapter titles, headings, table head
+WINE = colors.HexColor("#7B2D26")        # accent — chapter titles, headings, table head
+RIGHTS_LINE = "© Jure Skarabot  ·  MMXXVI  ·  All rights reserved"
 INK = colors.HexColor("#222222")         # body text
 INK_SOFT = colors.HexColor("#5a5a5a")    # secondary text, captions
 INK_FAINT = colors.HexColor("#888888")   # running header, page numbers
@@ -90,6 +126,11 @@ RULE_SOFT = colors.HexColor("#dddddd")
 # ---------------------------------------------------------------------------
 # Styles
 # ---------------------------------------------------------------------------
+
+# Latin Modern is drawn smaller on its body than the sans it replaced, so every
+# text size is raised by this factor to keep the page as readable as before.
+TYPE_SCALE = 1.08
+
 
 def build_styles() -> dict:
     s = getSampleStyleSheet()
@@ -198,6 +239,9 @@ def build_styles() -> dict:
         alignment=TA_LEFT, textColor=INK_SOFT, leftIndent=14, spaceAfter=1,
     )
 
+    for style in styles.values():
+        style.fontSize *= TYPE_SCALE
+        style.leading *= TYPE_SCALE
     return styles
 
 
@@ -241,9 +285,17 @@ class AtlasDocTemplate(BaseDocTemplate):
             PageTemplate(id="Body", frames=[body_frame], onPage=self._body_page),
         ])
 
+    def _rights(self, canvas):
+        # The rights line stands at the foot of every page, the cover included.
+        canvas.setFont("Atlas", 8.5)
+        canvas.setFillColor(WINE)
+        canvas.drawCentredString(PAGE_W / 2.0, MARGIN_B - 0.55 * cm, RIGHTS_LINE)
+
     def _cover_page(self, canvas, doc):
         # Pure white background — no tint, no header, no folio.
-        pass
+        canvas.saveState()
+        self._rights(canvas)
+        canvas.restoreState()
 
     def _body_page(self, canvas, doc):
         canvas.saveState()
@@ -259,10 +311,11 @@ class AtlasDocTemplate(BaseDocTemplate):
         canvas.setLineWidth(0.4)
         canvas.line(MARGIN_L, header_y - 5, PAGE_W - MARGIN_R, header_y - 5)
 
-        # Footer: "Page N" centred
+        # Footer: the rights line, and "Page N" centred beneath it
+        self._rights(canvas)
         canvas.setFont("Atlas", 9)
         canvas.setFillColor(INK_FAINT)
-        canvas.drawCentredString(PAGE_W / 2.0, MARGIN_B - 0.9 * cm, f"Page {doc.page}")
+        canvas.drawCentredString(PAGE_W / 2.0, MARGIN_B - 1.0 * cm, f"Page {doc.page}")
 
         canvas.restoreState()
 

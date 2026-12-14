@@ -6,8 +6,8 @@ Pipeline:
 - Reads vineyards.json (atlas metadata, introduction, chapters[], notes)
 - Renders cover page, table of contents, chapter pages with intros + grouped
   site tables + footnotes, then the closing notes section
-- Uses ReportLab + DejaVu Sans (system font at /usr/share/fonts/truetype/dejavu/)
-- Wine-red accent (#7a1e2d), banded tables, ~46 pages expected output
+- Uses ReportLab + Latin Modern Roman (from TeX Live, converted to TrueType)
+- Wine-red accent (#7B2D26), banded tables, ~46 pages expected output
 
 This script is the canonical build for the Vineyard Atlas. To produce the PDF,
 ensure vineyards.json is present in the same directory, then run:
@@ -49,7 +49,8 @@ INPUT_JSON = HERE / "vineyards.json"
 OUTPUT_PDF = HERE / "The_Vineyard_Atlas.pdf"
 
 # Wine-red accent — matches the Maker Atlas family standard.
-WINE_RED = colors.HexColor("#7a1e2d")
+RIGHTS_LINE = "© Jure Skarabot  ·  MMXXVI  ·  All rights reserved"
+WINE_RED = colors.HexColor("#7B2D26")
 WINE_DARK = colors.HexColor("#5a1f1a")
 INK = colors.HexColor("#1a1a1a")
 INK_SOFT = colors.HexColor("#5a5048")
@@ -68,37 +69,66 @@ HEADER_H = 0.9 * cm  # space for running header
 FOOTER_H = 0.7 * cm  # space for page number
 
 # ---------------------------------------------------------------------------
-# FONTS — register DejaVu Sans family from system path
+# FONTS — Latin Modern Roman, the face of every other Vinotheca document
 # ---------------------------------------------------------------------------
 
-DEJAVU_DIR = "/usr/share/fonts/truetype/dejavu"
-FONT_REGULAR = "DejaVuSans"
-FONT_BOLD = "DejaVuSans-Bold"
-FONT_ITALIC = "DejaVuSans-Oblique"
-FONT_BOLD_ITALIC = "DejaVuSans-BoldOblique"
+LM_DIR = "/usr/share/texmf/fonts/opentype/public/lm"
+FONT_REGULAR = "LMRoman10-Regular"
+FONT_BOLD = "LMRoman10-Bold"
+FONT_ITALIC = "LMRoman10-Italic"
+FONT_BOLD_ITALIC = "LMRoman10-BoldItalic"
+
+
+def latin_modern(face):
+    """Path to a TrueType copy of Latin Modern Roman, the face of every other
+    Vinotheca document. TeX Live ships it as OpenType (CFF), which ReportLab
+    cannot embed, so a TrueType copy is made once and kept beside the system
+    temporary files. `face` is regular, bold, italic or bolditalic."""
+    import tempfile
+    from fontTools.pens.cu2quPen import Cu2QuPen
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+    from fontTools.ttLib import TTFont as FTFont, newTable
+    src = os.path.join(LM_DIR, f"lmroman10-{face}.otf")
+    if not os.path.exists(src):
+        raise FileNotFoundError(f"Required font missing: {src}\nInstall with: sudo apt-get install fonts-lmodern")
+    out = os.path.join(tempfile.gettempdir(), f"vinotheca-lmroman10-{face}.ttf")
+    if os.path.exists(out):
+        return out
+    f = FTFont(src)
+    order, glyphs = f.getGlyphOrder(), f.getGlyphSet()
+    glyf = newTable("glyf"); glyf.glyphOrder = order; glyf.glyphs = {}
+    for name in order:
+        pen = TTGlyphPen(glyphs)
+        glyphs[name].draw(Cu2QuPen(pen, 1.0, reverse_direction=True))
+        glyf.glyphs[name] = pen.glyph()
+    f["glyf"] = glyf; f["loca"] = newTable("loca"); del f["CFF "]
+    m = f["maxp"]; m.tableVersion = 0x00010000
+    for a in ("maxTwilightPoints", "maxStorage", "maxFunctionDefs", "maxInstructionDefs",
+              "maxStackElements", "maxSizeOfInstructions", "maxComponentElements", "maxPoints",
+              "maxContours", "maxCompositePoints", "maxCompositeContours", "maxComponentDepth"):
+        setattr(m, a, 0)
+    m.maxZones = 1
+    f["head"].indexToLocFormat = 0; f.sfntVersion = "\x00\x01\x00\x00"
+    p = f["post"]; p.formatType = 2.0; p.extraNames = []; p.mapping = {}; p.glyphOrder = order
+    f.save(out)
+    return out
 
 
 def register_fonts():
-    """Register DejaVu Sans family. Required for diacritic-heavy wine text."""
-    families = [
-        (FONT_REGULAR, "DejaVuSans.ttf"),
-        (FONT_BOLD, "DejaVuSans-Bold.ttf"),
-        (FONT_ITALIC, "DejaVuSans-Oblique.ttf"),
-        (FONT_BOLD_ITALIC, "DejaVuSans-BoldOblique.ttf"),
-    ]
-    for name, filename in families:
-        path = os.path.join(DEJAVU_DIR, filename)
-        if not os.path.exists(path):
-            raise FileNotFoundError(
-                f"Required font missing: {path}\n"
-                f"Install with: sudo apt-get install fonts-dejavu"
-            )
-        pdfmetrics.registerFont(TTFont(name, path))
+    """Register the Latin Modern Roman family. It carries the diacritics of wine text."""
+    for name, face in [(FONT_REGULAR, "regular"), (FONT_BOLD, "bold"),
+                       (FONT_ITALIC, "italic"), (FONT_BOLD_ITALIC, "bolditalic")]:
+        pdfmetrics.registerFont(TTFont(name, latin_modern(face)))
 
 
 # ---------------------------------------------------------------------------
 # STYLES
 # ---------------------------------------------------------------------------
+
+
+# Latin Modern is drawn smaller on its body than the sans it replaced, so every
+# text size is raised by this factor to keep the page as readable as before.
+TYPE_SCALE = 1.08
 
 
 def make_styles():
@@ -263,9 +293,18 @@ def make_styles():
 # ---------------------------------------------------------------------------
 
 
+def draw_rights(canvas):
+    """The rights line stands at the foot of every page, the cover included."""
+    canvas.setFont(FONT_REGULAR, 8.5)
+    canvas.setFillColor(WINE_RED)
+    canvas.drawCentredString(PAGE_W / 2.0, MARGIN_B - 0.55 * cm, RIGHTS_LINE)
+
+
 def draw_cover_page(canvas, doc):
-    """No header/footer on the cover."""
-    pass
+    """No header or page number on the cover; the rights line only."""
+    canvas.saveState()
+    draw_rights(canvas)
+    canvas.restoreState()
 
 
 def draw_content_page(canvas, doc):
@@ -296,6 +335,7 @@ def draw_content_page(canvas, doc):
         MARGIN_B - 0.55 * cm,
         f"Page {doc.page}",
     )
+    draw_rights(canvas)
     canvas.restoreState()
 
 
@@ -480,6 +520,9 @@ def build_pdf():
 
     register_fonts()
     styles = make_styles()
+    for style in styles.values():
+        style.fontSize *= TYPE_SCALE
+        style.leading *= TYPE_SCALE
 
     doc = BaseDocTemplate(
         str(OUTPUT_PDF),
@@ -489,7 +532,7 @@ def build_pdf():
         topMargin=MARGIN_T,
         bottomMargin=MARGIN_B,
         title=data["atlas"]["title"],
-        author="Jure Skarabot",
+        author="Vinotheca",
         subject=data["atlas"]["subtitle"],
     )
 
