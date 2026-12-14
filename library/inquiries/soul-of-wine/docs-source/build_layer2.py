@@ -37,9 +37,6 @@ CORRECTIONS = [
     ('Tuscany', 'clay-maite', 'clay-marlite'),
 ]
 
-RIGHTS = (r'\copyright\ Jure Skarabot \quad\textperiodcentered\quad MMXXVI'
-          r' \quad\textperiodcentered\quad All rights reserved')
-
 
 def tex(s):
     """Escape running text for pdflatex."""
@@ -92,15 +89,15 @@ def main():
 \usepackage{textcomp}
 \usepackage{multicol}
 \usepackage{fancyhdr}
-\hypersetup{pdftitle={The Soul of Wine --- Region Profiles: Terroir},pdfauthor={Jure Skarabot}}
+\hypersetup{pdftitle={The Soul of Wine --- Region Profiles: Terroir},pdfauthor={Vinotheca}}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[C]{\small\thepage}
+\fancyfoot[C]{\vinothecaFoot}
 \fancyfoot[L]{\footnotesize\itshape The Soul of Wine}
 \fancyfoot[R]{\footnotesize thevinotheca.com}
 \emergencystretch=2em
 \titlespacing*{\section}{0pt}{1.4em}{0.4em}
 \titlespacing*{\subsection}{0pt}{1.1em}{0.1em}
-\newcommand{\world}[1]{\clearpage{\LARGE\bfseries #1}\par\vspace{0.3em}\hrule\vspace{0.6em}}
+\newcommand{\world}[1]{\clearpage{\LARGE\bfseries\color{vtwine} #1}\par\vspace{0.3em}\hrule\vspace{0.6em}}
 \newcommand{\glancecountry}[1]{\par\vspace{0.55em}{\small\bfseries #1}\par}
 \newcommand{\glance}[3]{{\footnotesize\hyperlink{#1}{#2}\dotfill\textit{#3}}\par}
 \begin{document}
@@ -161,11 +158,7 @@ independent of the identity analysis.
         for k in FIELDS:
             L.append(r'\textbf{%s:} %s\par' % (k, tex(p[k])))
         L.append('')
-    L.append(r'''\vfill
-\begin{center}
-  {\small ''' + RIGHTS + r'''}
-\end{center}
-\end{document}''')
+    L.append(r'\end{document}')
     open(OUT, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     print('wrote', os.path.basename(OUT), '-', n, 'regions,', countries, 'countries')
 

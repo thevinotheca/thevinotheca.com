@@ -1,10 +1,11 @@
 \documentclass[11pt]{article}
 \usepackage{vinotheca}
+\hypersetup{pdftitle={Grape Affinities --- Technical Appendix}}
 
 \begin{document}
 
-\vinothecaTitle{TasteRank Explorer}{Technical Appendix}{Mathematical Framework, Algorithms, and Implementation}
-\vinothecaAuthor{Jure Skarabot}{May 2026}
+\vinothecaTitle{Grape Affinities}{Technical Appendix}{Mathematical Framework, Algorithms, and Implementation}
+\vinothecaDate{May 2026}
 \vinothecaCompanions{Summary \textperiodcentered{} Technical Appendix \textperiodcentered{} Methods Primer \textperiodcentered{} Data Appendix \textperiodcentered{} Grape Reference}
 
 \section*{A. Mathematical Framework}
@@ -88,7 +89,7 @@ This is not a formula that can be evaluated for a single variety in isolation. I
 \subsubsection*{A.5.5 Role of Higher Eigenvalues}
 While $\lambda_1$ and $\mathbf{x}_1$ determine the centrality ranking, the subsequent eigenvalues carry complementary structural information. The second eigenvector $\mathbf{x}_2$ (associated with $\lambda_2$) captures the primary axis of variation orthogonal to centrality --- in network science, this is closely related to the Fiedler vector used for spectral bisection. For the TasteRank graph, $\mathbf{x}_2$ approximately separates red varieties (positive components) from white varieties (negative components), reflecting the strongest structural divide in the network.
 
-The third and fourth eigenvectors further partition the network into sub-communities. Collectively, the first few eigenvectors define a low-dimensional embedding of the grape variety space (spectral embedding), which is closely related to the force-directed layout used in the TasteRank Explorer visualisation.
+The third and fourth eigenvectors further partition the network into sub-communities. Collectively, the first few eigenvectors define a low-dimensional embedding of the grape variety space (spectral embedding), which is closely related to the force-directed layout used in the Grape Affinities visualisation.
 
 \subsubsection*{A.5.6 Power Iteration Algorithm}
 
@@ -172,7 +173,7 @@ The edge weight distribution is tightly concentrated: the mean cosine similarity
 \section*{C. Implementation}
 
 \subsection*{C.1 Technology Stack}
-The TasteRank Explorer is implemented as a single self-contained HTML file with no server-side dependencies. The technology stack consists of D3.js v7.9.0 for force-directed graph layout and interactive visualisation, loaded from the Cloudflare CDN. All data (profiles, communities, TasteRank scores) is embedded directly in the JavaScript source. The visualisation uses the Fruchterman--Reingold force-directed algorithm as implemented by D3's \texttt{forceSimulation}.
+Grape Affinities is implemented as a single self-contained HTML file with no server-side dependencies. The technology stack consists of D3.js v7.9.0 for force-directed graph layout and interactive visualisation, loaded from the Cloudflare CDN. All data (profiles, communities, TasteRank scores) is embedded directly in the JavaScript source. The visualisation uses the Fruchterman--Reingold force-directed algorithm as implemented by D3's \texttt{forceSimulation}.
 
 \subsection*{C.2 Computational Pipeline}
 The analytical computations were performed in Python using NetworkX for graph construction, eigenvector centrality, PageRank, and community detection. The pipeline proceeds as follows.

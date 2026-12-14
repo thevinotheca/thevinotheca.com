@@ -1,14 +1,15 @@
 \documentclass[11pt]{article}
 \usepackage{vinotheca}
+\hypersetup{pdftitle={Grape Affinities --- Methods Primer}}
 
 \begin{document}
 
-\vinothecaTitle{TasteRank Explorer}{Methods Primer}{A Guide to the Statistical and Network Methods}
-\vinothecaAuthor{Jure Skarabot}{May 2026}
+\vinothecaTitle{Grape Affinities}{Methods Primer}{A Guide to the Statistical and Network Methods}
+\vinothecaDate{May 2026}
 \vinothecaCompanions{Summary \textperiodcentered{} Technical Appendix \textperiodcentered{} Methods Primer \textperiodcentered{} Data Appendix \textperiodcentered{} Grape Reference}
 
 \section*{Introduction}
-The TasteRank Explorer uses a sequence of mathematical techniques from linear algebra, graph theory, and network science to convert wine tasting profiles into a similarity network, rank grape varieties by structural importance, and detect natural communities. This primer explains each method in the order it appears in the analytical pipeline: cosine similarity to measure resemblance between varieties, $k$-nearest-neighbour graph construction to build a network, eigenvector centrality to rank varieties within that network, PageRank as a robustness check, and modularity optimisation to detect communities. The treatment assumes comfort with basic linear algebra (matrix multiplication, eigenvalues) but not prior exposure to network science. Each section explains the intuition, states the formal definition, describes the algorithm used to compute it, and notes what the method reveals in the specific context of the TasteRank graph. For the full mathematical treatment with derivations, see the Technical Appendix.
+Grape Affinities uses a sequence of mathematical techniques from linear algebra, graph theory, and network science to convert wine tasting profiles into a similarity network, rank grape varieties by structural importance, and detect natural communities. This primer explains each method in the order it appears in the analytical pipeline: cosine similarity to measure resemblance between varieties, $k$-nearest-neighbour graph construction to build a network, eigenvector centrality to rank varieties within that network, PageRank as a robustness check, and modularity optimisation to detect communities. The treatment assumes comfort with basic linear algebra (matrix multiplication, eigenvalues) but not prior exposure to network science. Each section explains the intuition, states the formal definition, describes the algorithm used to compute it, and notes what the method reveals in the specific context of the TasteRank graph. For the full mathematical treatment with derivations, see the Technical Appendix.
 
 \section{Cosine Similarity}
 

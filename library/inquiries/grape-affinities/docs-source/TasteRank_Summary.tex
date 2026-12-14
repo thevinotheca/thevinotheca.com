@@ -1,14 +1,15 @@
 \documentclass[11pt]{article}
 \usepackage{vinotheca}
+\hypersetup{pdftitle={Grape Affinities --- Summary}}
 
 \begin{document}
 
-\vinothecaTitle{TasteRank Explorer}{Summary}{Eigenvector Centrality on Sensory Profiles \textperiodcentered{} Plain-Language Overview}
-\vinothecaAuthor{Jure Skarabot}{May 2026}
+\vinothecaTitle{Grape Affinities}{Summary}{Eigenvector Centrality on Sensory Profiles \textperiodcentered{} Plain-Language Overview}
+\vinothecaDate{May 2026}
 \vinothecaCompanions{Summary \textperiodcentered{} Technical Appendix \textperiodcentered{} Methods Primer \textperiodcentered{} Data Appendix \textperiodcentered{} Grape Reference}
 
 \begin{abstract}
-Wine grape varieties are conventionally classified by colour, region of origin, or stylistic convention. These categories are useful navigational heuristics, but they obscure a structural reality: grape varieties exist in a continuous space of sensory similarity, in which some occupy central, archetypal positions and others sit at the periphery. TasteRank Explorer is a network-analytic framework that makes this structure explicit. One hundred and one grape varieties are encoded as thirteen-dimensional sensory profile vectors drawn from established tasting methodology. Cosine similarity between profiles defines a dense similarity matrix; a five-nearest-neighbour graph sparsifies it into a network of 341 edges. Eigenvector centrality on the resulting weighted graph defines the TasteRank score, which ranks varieties by structural importance --- by how many other varieties resemble them, weighted by the centrality of those resemblances in turn. Greedy modularity optimisation partitions the graph into six communities. The principal findings: centrality concentrates in full-bodied Mediterranean reds; the noble international varieties (Pinot Noir, Nebbiolo, Riesling) rank low precisely because their distinctive profiles place them on the periphery; and the red-white boundary dissolves at the structural level, with ultra-light reds clustering with aromatic whites. PageRank and sensitivity analyses confirm that the structure is intrinsic to the data rather than an artefact of parameter choice.
+Wine grape varieties are conventionally classified by colour, region of origin, or stylistic convention. These categories are useful navigational heuristics, but they obscure a structural reality: grape varieties exist in a continuous space of sensory similarity, in which some occupy central, archetypal positions and others sit at the periphery. Grape Affinities is a network-analytic framework that makes this structure explicit. One hundred and one grape varieties are encoded as thirteen-dimensional sensory profile vectors drawn from established tasting methodology. Cosine similarity between profiles defines a dense similarity matrix; a five-nearest-neighbour graph sparsifies it into a network of 341 edges. Eigenvector centrality on the resulting weighted graph defines the TasteRank score, which ranks varieties by structural importance --- by how many other varieties resemble them, weighted by the centrality of those resemblances in turn. Greedy modularity optimisation partitions the graph into six communities. The principal findings: centrality concentrates in full-bodied Mediterranean reds; the noble international varieties (Pinot Noir, Nebbiolo, Riesling) rank low precisely because their distinctive profiles place them on the periphery; and the red-white boundary dissolves at the structural level, with ultra-light reds clustering with aromatic whites. PageRank and sensitivity analyses confirm that the structure is intrinsic to the data rather than an artefact of parameter choice.
 \end{abstract}
 
 \section{Introduction}
@@ -175,7 +176,7 @@ First, centrality and quality are orthogonal. The varieties with the highest Tas
 
 Second, the red--white boundary is permeable. Community C1 demonstrates that at the structural level, ultra-light reds (Schiava, Frappato, Poulsard) and aromatic whites (Loureiro, M\"uller-Thurgau, Welschriesling) share more sensory profile structure than either group shares with its nominal colour peers. The tasting universe does not cleave neatly into red and white hemispheres --- it contains a liminal zone in which colour is secondary to structure.
 
-Third, the framework is extensible. The same architecture can incorporate weighted expert similarity, regional terroir dimensions, or empirical tasting data from structured experiments. The TasteRank Explorer visualisation makes the network navigable and explorable, transforming an abstract mathematical structure into an interactive tool for wine education and discovery.
+Third, the framework is extensible. The same architecture can incorporate weighted expert similarity, regional terroir dimensions, or empirical tasting data from structured experiments. The Grape Affinities visualisation makes the network navigable and explorable, transforming an abstract mathematical structure into an interactive tool for wine education and discovery.
 
 \subsection{Limitations and Future Work}
 Three limitations of the present analysis bear emphasis.

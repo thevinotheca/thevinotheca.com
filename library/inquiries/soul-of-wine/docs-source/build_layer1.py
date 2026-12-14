@@ -17,9 +17,6 @@ IDENTITY = os.path.join(HERE, '..', 'data', 'identity_pca.json')
 NARRATIVES = os.path.join(HERE, 'layer1_narratives.json')
 OUT = os.path.join(HERE, 'layer1-descriptions.tex')
 
-RIGHTS = (r'\copyright\ Jure Skarabot \quad\textperiodcentered\quad MMXXVI'
-          r' \quad\textperiodcentered\quad All rights reserved')
-
 
 def tex(s):
     """Escape running text for pdflatex."""
@@ -57,15 +54,15 @@ def main():
 \usepackage{textcomp}
 \usepackage{multicol}
 \usepackage{fancyhdr}
-\hypersetup{pdftitle={The Soul of Wine --- Region Profiles: Identity},pdfauthor={Jure Skarabot}}
+\hypersetup{pdftitle={The Soul of Wine --- Region Profiles: Identity},pdfauthor={Vinotheca}}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[C]{\small\thepage}
+\fancyfoot[C]{\vinothecaFoot}
 \fancyfoot[L]{\footnotesize\itshape The Soul of Wine}
 \fancyfoot[R]{\footnotesize thevinotheca.com}
 \emergencystretch=2em
 \titlespacing*{\section}{0pt}{1.4em}{0.4em}
 \titlespacing*{\subsection}{0pt}{1.1em}{0.1em}
-\newcommand{\world}[1]{\clearpage{\LARGE\bfseries #1}\par\vspace{0.3em}\hrule\vspace{0.6em}}
+\newcommand{\world}[1]{\clearpage{\LARGE\bfseries\color{vtwine} #1}\par\vspace{0.3em}\hrule\vspace{0.6em}}
 \newcommand{\glancecountry}[1]{\par\vspace{0.55em}{\small\bfseries #1}\par}
 \newcommand{\glance}[3]{{\footnotesize\hyperlink{#1}{#2}\dotfill\textit{#3}}\par}
 \begin{document}
@@ -126,11 +123,7 @@ the foundation of the identity classification.
             L.append('')
             L.append(tex(para))
         L.append('')
-    L.append(r'''\vfill
-\begin{center}
-  {\small ''' + RIGHTS + r'''}
-\end{center}
-\end{document}''')
+    L.append(r'\end{document}')
     open(OUT, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     print('wrote', os.path.basename(OUT), '-', n, 'regions,', countries, 'countries')
 
