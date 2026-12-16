@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Codex Vini — A Personal Wine Atlas</title>
+<script>
+/* A member already signed in on this browser is taken to their own book, in
+   place of this sample; the member's side leaves the marker read here, which
+   says yes and nothing else. Add ?sample to the address to see the sample. */
+(function(){try{if(/(?:^|; )vt_member=1(?:;|$)/.test(document.cookie)&&!/[?&]sample(?:[=&]|$)/.test(location.search))location.replace('https://my.thevinotheca.com/');}catch(e){}})();
+</script>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
