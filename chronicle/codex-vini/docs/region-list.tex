@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+
+% --- Packages ---------------------------------------------------------------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The List of Regions},pdfauthor={Vinotheca}}
+
+% --- Bordeaux color (the Codex Vini house style, as in shrinkage.tex) -------
+\definecolor{bordeaux}{HTML}{7B2D26}
+
+\newcommand{\rights}{\copyright\ Jure Skarabot \quad\textperiodcentered\quad
+    MMXXVI \quad\textperiodcentered\quad All rights reserved}
+
+% --- Page style: the rights line and the page number at the foot ------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{{\small\color{bordeaux}\rights}\\[0.3em]\small\thepage}
+\setlength{\footskip}{2.6em}
+
+% --- Section formatting (as in shrinkage.tex) -------------------------------
+\titleformat{\section}[block]
+    {\normalsize\scshape\color{bordeaux}}{}{0em}{}%
+    [\vspace{2pt}{\color{bordeaux}\hrule}]
+\titlespacing*{\section}{0pt}{1.5em}{0.6em}
+
+\setlength{\parskip}{0.6\baselineskip}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ============================================================================
+% TITLE BLOCK
+% ============================================================================
+\begin{center}
+    {\color{bordeaux}\rule{\textwidth}{0.4pt}}\\[0.6em]
+    {\Large\scshape\color{bordeaux} The List of Regions}\\[0.4em]
+    {\itshape\color{bordeaux} Codex Vini}\\[0.4em]
+    The countries and regions a wine is recorded under\\[0.6em]
+    {\color{bordeaux}\rule{\textwidth}{0.4pt}}
+\end{center}
+\vspace{0.5em}
+
+% ============================================================================
+\section{What the List Is}
+
+Every wine in Codex Vini is recorded under a country and a region, and both
+are chosen from one list, the same for every member. The list has one level:
+a country, then its regions. It holds 243 regions in 41 countries, as of
+December 17, 2026.
+
+A region here is the name most drinkers would give when asked where a wine is
+from. A wine from Pauillac is recorded under Bordeaux, and one from the island
+of Hvar under Dalmatia; the producer and the name of the wine carry the finer
+detail. Regions differ in size, because the names in common use do.
+
+% ============================================================================
+\section{A Region the List Lacks}
+
+Each country's regions end in \emph{Other}, and so does the list of countries.
+Choosing it opens a field for the name. The wine is saved under the name as
+typed, and has no place on the map until the list holds that name. A link
+beside the field opens a letter asking for the region to be added. When it is
+added, every wine recorded under that name takes its place on the map, with
+nothing to change by hand.
+
+% ============================================================================
+\section{The Map}
+
+Each region has one point on the map, at or near its middle, and a wine is
+drawn close to the point of its region. The point is a place for the region
+as a whole and not the address of a vineyard. Most points are taken from
+Wikidata, the open database behind Wikipedia; the rest are the points this
+book already used, and two are set by hand at the region's main town.
+
+% ============================================================================
+\section{The List}
+
+\renewcommand{\arraystretch}{1.1}
+\setlength{\parskip}{0pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.70\textwidth}@{}}
+    \textcolor{bordeaux}{\scshape{}Argentina} & Mendoza \textperiodcentered\ Neuquén \textperiodcentered\ Río Negro \textperiodcentered\ Salta \textperiodcentered\ San Juan \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Armenia} & Vayots Dzor \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Australia} & Adelaide Hills \textperiodcentered\ Barossa \textperiodcentered\ Clare Valley \textperiodcentered\ Coonawarra \textperiodcentered\ Eden Valley \textperiodcentered\ Great Southern \textperiodcentered\ Heathcote \textperiodcentered\ Hunter Valley \textperiodcentered\ Margaret River \textperiodcentered\ McLaren Vale \textperiodcentered\ Mornington Peninsula \textperiodcentered\ Rutherglen \textperiodcentered\ South Australia \textperiodcentered\ Tasmania \textperiodcentered\ Yarra Valley \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Austria} & Carnuntum \textperiodcentered\ Kamptal \textperiodcentered\ Kremstal \textperiodcentered\ Leithaberg \textperiodcentered\ Mittelburgenland \textperiodcentered\ Neusiedlersee \textperiodcentered\ Südsteiermark \textperiodcentered\ Thermenregion \textperiodcentered\ Vulkanland Steiermark \textperiodcentered\ Wachau \textperiodcentered\ Wagram \textperiodcentered\ Weinviertel \textperiodcentered\ Wien \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Bosnia and Herzegovina} & Herzegovina \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Brazil} & Serra Gaúcha \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Bulgaria} & Danubian Plain \textperiodcentered\ Struma Valley \textperiodcentered\ Thracian Valley \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Canada} & Niagara Peninsula \textperiodcentered\ Nova Scotia \textperiodcentered\ Okanagan Valley \textperiodcentered\ Prince Edward County \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Chile} & Aconcagua Valley \textperiodcentered\ Bío-Bío Valley \textperiodcentered\ Cachapoal Valley \textperiodcentered\ Casablanca Valley \textperiodcentered\ Colchagua Valley \textperiodcentered\ Curicó Valley \textperiodcentered\ Elqui Valley \textperiodcentered\ Itata Valley \textperiodcentered\ Limarí Valley \textperiodcentered\ Maipo Valley \textperiodcentered\ Maule Valley \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}China} & Ningxia \textperiodcentered\ Shandong \textperiodcentered\ Xinjiang \textperiodcentered\ Yunnan \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Croatia} & Croatian Uplands \textperiodcentered\ Dalmatia \textperiodcentered\ Istria \textperiodcentered\ Slavonia \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Cyprus} & Limassol \textperiodcentered\ Paphos \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Czechia} & Bohemia \textperiodcentered\ Moravia \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}France} & Alsace \textperiodcentered\ Beaujolais \textperiodcentered\ Bordeaux \textperiodcentered\ Burgundy \textperiodcentered\ Champagne \textperiodcentered\ Corsica \textperiodcentered\ Jura \textperiodcentered\ Languedoc \textperiodcentered\ Loire Valley \textperiodcentered\ Northern Rhone \textperiodcentered\ Provence \textperiodcentered\ Roussillon \textperiodcentered\ Savoie \textperiodcentered\ South West France \textperiodcentered\ Southern Rhone \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Georgia} & Imereti \textperiodcentered\ Kakheti \textperiodcentered\ Kartli \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Germany} & Ahr \textperiodcentered\ Baden \textperiodcentered\ Franken \textperiodcentered\ Hessische Bergstraße \textperiodcentered\ Mittelrhein \textperiodcentered\ Mosel \textperiodcentered\ Nahe \textperiodcentered\ Pfalz \textperiodcentered\ Rheingau \textperiodcentered\ Rheinhessen \textperiodcentered\ Saale-Unstrut \textperiodcentered\ Sachsen \textperiodcentered\ Württemberg \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Greece} & Attica \textperiodcentered\ Cephalonia \textperiodcentered\ Crete \textperiodcentered\ Macedonia \textperiodcentered\ Peloponnese \textperiodcentered\ Samos \textperiodcentered\ Santorini \textperiodcentered\ Thessalia \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Hungary} & Balaton \textperiodcentered\ Eger \textperiodcentered\ Somló \textperiodcentered\ Szekszárd \textperiodcentered\ Tokaj \textperiodcentered\ Villány \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}India} & Nashik \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Israel} & Galilee \textperiodcentered\ Judean Hills \textperiodcentered\ Negev \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Italy} & Abruzzo \textperiodcentered\ Alto Adige \textperiodcentered\ Basilicata \textperiodcentered\ Calabria \textperiodcentered\ Campania \textperiodcentered\ Emilia-Romagna \textperiodcentered\ Friuli-Venezia Giulia \textperiodcentered\ Lazio \textperiodcentered\ Liguria \textperiodcentered\ Lombardy \textperiodcentered\ Marche \textperiodcentered\ Molise \textperiodcentered\ Piedmont \textperiodcentered\ Puglia \textperiodcentered\ Sardinia \textperiodcentered\ Sicily \textperiodcentered\ Trentino \textperiodcentered\ Tuscany \textperiodcentered\ Umbria \textperiodcentered\ Valle d'Aosta \textperiodcentered\ Veneto \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Japan} & Hokkaido \textperiodcentered\ Nagano \textperiodcentered\ Yamanashi \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Lebanon} & Bekaa Valley \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Luxembourg} & Moselle \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Mexico} & Valle de Guadalupe \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Moldova} & Codru \textperiodcentered\ Valul lui Traian \textperiodcentered\ Ștefan Vodă \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Morocco} & Meknès \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}New Zealand} & Auckland \textperiodcentered\ Central Otago \textperiodcentered\ Gisborne \textperiodcentered\ Hawke's Bay \textperiodcentered\ Marlborough \textperiodcentered\ Nelson \textperiodcentered\ North Canterbury \textperiodcentered\ Northland \textperiodcentered\ Wairarapa \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}North Macedonia} & Tikveš \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Portugal} & Alentejo \textperiodcentered\ Azores \textperiodcentered\ Bairrada \textperiodcentered\ Douro \textperiodcentered\ Dão \textperiodcentered\ Lisboa \textperiodcentered\ Madeira \textperiodcentered\ Setúbal \textperiodcentered\ Tejo \textperiodcentered\ Vinho Verde \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Romania} & Cotnari \textperiodcentered\ Dealu Mare \textperiodcentered\ Murfatlar \textperiodcentered\ Târnave \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Serbia} & Fruška Gora \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Slovakia} & Malé Karpaty \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Slovenia} & Podravje \textperiodcentered\ Posavje \textperiodcentered\ Primorska \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}South Africa} & Constantia \textperiodcentered\ Elgin \textperiodcentered\ Franschhoek \textperiodcentered\ Paarl \textperiodcentered\ Robertson \textperiodcentered\ Stellenbosch \textperiodcentered\ Swartland \textperiodcentered\ Walker Bay \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Spain} & Andalusia \textperiodcentered\ Aragon \textperiodcentered\ Balearic Islands \textperiodcentered\ Basque Country \textperiodcentered\ Bierzo \textperiodcentered\ Canary Islands \textperiodcentered\ Castilla y León \textperiodcentered\ Castilla-La Mancha \textperiodcentered\ Catalonia \textperiodcentered\ Extremadura \textperiodcentered\ Galicia \textperiodcentered\ Jerez \textperiodcentered\ Madrid \textperiodcentered\ Murcia \textperiodcentered\ Navarra \textperiodcentered\ Penedès \textperiodcentered\ Priorat \textperiodcentered\ Ribeira Sacra \textperiodcentered\ Ribera del Duero \textperiodcentered\ Rioja \textperiodcentered\ Rueda \textperiodcentered\ Rías Baixas \textperiodcentered\ Toro \textperiodcentered\ Valencia \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Switzerland} & Geneva \textperiodcentered\ Graubünden \textperiodcentered\ Three Lakes \textperiodcentered\ Ticino \textperiodcentered\ Valais \textperiodcentered\ Vaud \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Turkey} & Aegean \textperiodcentered\ Cappadocia \textperiodcentered\ Thrace \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}USA} & Columbia Valley \textperiodcentered\ Finger Lakes \textperiodcentered\ Hudson Valley \textperiodcentered\ Lake County \textperiodcentered\ Livermore Valley \textperiodcentered\ Lodi \textperiodcentered\ Long Island \textperiodcentered\ Mendocino \textperiodcentered\ Michigan \textperiodcentered\ Monterey \textperiodcentered\ Napa Valley \textperiodcentered\ Paso Robles \textperiodcentered\ San Luis Obispo Coast \textperiodcentered\ Santa Barbara \textperiodcentered\ Santa Cruz Mountains \textperiodcentered\ Sierra Foothills \textperiodcentered\ Sonoma \textperiodcentered\ Southern Oregon \textperiodcentered\ Temecula Valley \textperiodcentered\ Texas \textperiodcentered\ Virginia \textperiodcentered\ Walla Walla Valley \textperiodcentered\ Willamette Valley \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}United Kingdom} & England \textperiodcentered\ Wales \\[0.35em]
+    \textcolor{bordeaux}{\scshape{}Uruguay} & Canelones \textperiodcentered\ Maldonado \\[0.35em]
+\end{longtable}
+
+\end{document}
