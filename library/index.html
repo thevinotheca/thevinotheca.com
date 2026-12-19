@@ -12,6 +12,36 @@
 <style>
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ---- The bar at the head of the page: one link, home. It stays in view. ---- */
+
+  .home-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 16px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule-table);
+  }
+
+  .home-bar a {
+    padding: 8px 0 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--wine);
+    text-decoration: none;
+    border-bottom: 1px solid var(--wine-light);
+  }
+
+  .home-bar a:hover {
+    color: var(--wine-light);
+    border-bottom-color: var(--wine);
+  }
 </style>
 <link rel="manifest" href="/site.webmanifest"/>
 <link rel="icon" href="/favicon.ico" sizes="48x48"/>
@@ -20,11 +50,13 @@
 <meta name="apple-mobile-web-app-title" content="Vinotheca"/>
 </head>
 <body>
+<nav class="home-bar" aria-label="Home">
+  <a href="/">← Back to Vinotheca</a>
+</nav>
 <main>
 
   <!-- ========== Masthead ========== -->
   <header class="masthead">
-    <a class="back-home" href="/">← Vinotheca</a>
     <div class="masthead-eyebrow">The Library of Vinotheca</div>
     <h1 class="title">The <em>Library</em></h1>
     <div class="tagline">Atlases, inquiries, and resonances that describe the wine world as it is.</div>

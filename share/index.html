@@ -13,6 +13,36 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
+  /* ---- The bar at the head of the page: one link, home. It stays in view. ---- */
+
+  .home-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 16px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule-table);
+  }
+
+  .home-bar a {
+    padding: 8px 0 2px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--wine);
+    text-decoration: none;
+    border-bottom: 1px solid var(--wine-light);
+  }
+
+  .home-bar a:hover {
+    color: var(--wine-light);
+    border-bottom-color: var(--wine);
+  }
+
   /* The code stands on white, whatever the page's paper, with the quiet
      margin a camera needs drawn into it. */
   .share { text-align: center; }
@@ -39,6 +69,9 @@
 <meta name="apple-mobile-web-app-title" content="Vinotheca"/>
 </head>
 <body>
+<nav class="home-bar" aria-label="Home">
+  <a href="/">← Back to Vinotheca</a>
+</nav>
 <main>
 
   <!-- ========== Masthead ========== -->
