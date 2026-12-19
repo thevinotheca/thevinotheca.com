@@ -19,16 +19,14 @@
     position: sticky;
     top: 0;
     z-index: 10;
-    display: flex;
-    align-items: center;
-    min-height: 46px;
-    padding: 0 16px;
+    padding: 13px 16px 15px;
     background: var(--paper);
     border-bottom: 1px solid var(--rule-table);
   }
 
   .home-bar a {
-    padding: 8px 0 2px;
+    display: inline-block;
+    padding: 0 0 2px;
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     font-size: 18px;
@@ -41,6 +39,19 @@
   .home-bar a:hover {
     color: var(--wine-light);
     border-bottom-color: var(--wine);
+  }
+
+  /* ---- One measure of space on every inner page: the same gap under the bar,
+     about the rule beneath the heading, and above the foot. ---- */
+
+  main { padding-top: 56px; }
+  header.masthead { padding-bottom: 24px; margin-bottom: 56px; }
+  .vt-footer { margin-top: 88px; padding-top: 44px; }
+
+  @media (max-width: 640px) {
+    main { padding-top: 40px; }
+    header.masthead { padding-bottom: 8px; margin-bottom: 40px; }
+    .vt-footer { margin-top: 64px; padding-top: 36px; }
   }
 
   /* ---- Epigraph ---- */
@@ -151,6 +162,7 @@
   }
 
   .introduction { margin-bottom: 0; }
+  .introduction p:last-child { margin-bottom: 0; }
 
 </style>
 <link rel="manifest" href="/site.webmanifest"/>
