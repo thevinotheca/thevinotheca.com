@@ -13,216 +13,6 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  .fleuron {
-    color: var(--wine);
-    font-size: 22px;
-    margin: 0 auto 32px;
-    opacity: 0.8;
-  }
-
-  /* ---- Epigraph ---- */
-
-  .epigraph {
-    margin: 0 auto 90px;
-    max-width: 600px;
-    padding: 0 20px;
-    text-align: center;
-  }
-
-  .epigraph-opener {
-    font-family: 'IM Fell English SC', serif;
-    font-size: 12px;
-    letter-spacing: 0.25em;
-    color: var(--ink-faint);
-    text-transform: uppercase;
-    margin-bottom: 36px;
-  }
-
-  .stanza {
-    margin-bottom: 28px;
-  }
-
-  .stanza-original {
-    font-style: italic;
-    color: var(--ink);
-    font-size: 18px;
-    line-height: 1.7;
-    margin-bottom: 14px;
-  }
-
-  .stanza-translation {
-    color: var(--ink-soft);
-    font-size: 17px;
-    line-height: 1.7;
-  }
-
-  .stanza-translation .short {
-    display: block;
-  }
-
-  .asterism {
-    color: var(--rule);
-    letter-spacing: 0.4em;
-    margin: 28px 0;
-    font-size: 14px;
-  }
-
-  .attribution {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    color: var(--ink-faint);
-    font-size: 15px;
-    margin-top: 36px;
-    line-height: 1.5;
-  }
-
-  .attribution .translator {
-    display: block;
-    margin-top: 4px;
-    font-size: 13px;
-    letter-spacing: 0.02em;
-  }
-
-  /* ---- Introduction prose ---- */
-
-  .introduction {
-    margin-bottom: 90px;
-  }
-
-  .introduction p {
-    margin-bottom: 22px;
-  }
-
-  .introduction p em {
-    color: var(--ink);
-    font-weight: 500;
-  }
-
-  .introduction p a {
-    color: var(--wine);
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 1px;
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  .introduction p a:hover {
-    color: var(--wine-light);
-    border-bottom-color: var(--wine);
-  }
-
-  .introduction p a em {
-    color: var(--wine);
-    font-weight: 500;
-  }
-
-  /* ---- Section headings ---- */
-
-  h2.section {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 500;
-    font-size: 36px;
-    color: var(--ink);
-    text-align: center;
-    margin-bottom: 12px;
-    letter-spacing: 0.01em;
-  }
-
-  .section-subtitle {
-    font-family: 'IM Fell English SC', serif;
-    font-size: 12px;
-    letter-spacing: 0.25em;
-    color: var(--ink-faint);
-    text-transform: uppercase;
-    text-align: center;
-    margin-bottom: 60px;
-  }
-
-  .section-divider {
-    text-align: center;
-    margin: 70px 0 70px;
-    color: var(--rule);
-    font-size: 16px;
-    letter-spacing: 0.3em;
-  }
-
-  .instrument.in-progress h3.instrument-title a,
-  .instrument.in-progress h3.instrument-title {
-    cursor: default;
-  }
-
-  .work-face.forthcoming h4.face-title,
-  .work-face.tbd h4.face-title {
-    color: var(--ink-faint);
-  }
-
-  /* ---- Part markers (Common / Personal split) ---- */
-
-  .part-marker {
-    text-align: center;
-    margin: 40px 0 70px;
-  }
-
-  .part-marker .part-roman {
-    font-family: 'IM Fell English SC', serif;
-    font-size: 12px;
-    letter-spacing: 0.35em;
-    color: var(--wine);
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-
-  .part-marker h2.part-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 400;
-    font-style: italic;
-    font-size: 42px;
-    color: var(--ink);
-    line-height: 1.1;
-    margin-bottom: 14px;
-    letter-spacing: 0.005em;
-  }
-
-  .part-marker .part-description {
-    font-family: 'EB Garamond', serif;
-    font-style: italic;
-    color: var(--ink-soft);
-    font-size: 17px;
-    line-height: 1.6;
-    max-width: 520px;
-    margin: 0 auto;
-  }
-
-  .part-marker .part-ornament {
-    color: var(--wine);
-    font-size: 20px;
-    opacity: 0.7;
-    margin-bottom: 22px;
-  }
-
-  /* Stronger divider before Part II */
-  .part-divider {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    margin: 100px 0 40px;
-    color: var(--rule);
-  }
-
-  .part-divider .line {
-    flex: 1;
-    max-width: 140px;
-    height: 1px;
-    background: var(--rule);
-  }
-
-  .part-divider .mark {
-    color: var(--wine);
-    font-size: 20px;
-    opacity: 0.75;
-  }
-
   /* ---- Doors ---- */
 
   .doors {
@@ -368,44 +158,21 @@
     .door-links { gap: 0 18px; }
   }
 
-  /* ---- Responsive ---- */
+  /* ---- The front page holds the doors alone: the masthead runs straight
+     into the rights line, with no rule and no second motto between. ---- */
 
-  /* Phone */
-  @media (max-width: 640px) {
-    h2.section { font-size: 30px; }
-    .stanza-original { font-size: 17px; }
-    .stanza-translation { font-size: 16px; }
-    .part-marker h2.part-title { font-size: 32px; }
-    .part-marker { margin: 30px 0 54px; }
-    .part-divider { margin: 72px 0 30px; }
-    .part-divider .line { max-width: 70px; }
-  }
-
-  /* Tablet (iPad portrait and landscape) */
-  @media (min-width: 641px) and (max-width: 1024px) {
-    h2.section { font-size: 33px; }
-    .stanza-original { font-size: 17px; }
-    .stanza-translation { font-size: 16px; }
-    .epigraph { max-width: 540px; margin-bottom: 80px; }
-    .introduction { margin-bottom: 80px; }
-    .section-divider { margin: 60px 0 60px; }
-    .part-marker h2.part-title { font-size: 36px; }
-  }
-
-  header.masthead,
-  .epigraph,
-  .introduction,
-  .part-one,
-  .part-two,
-  .part-three,
-  .part-four {
+  header.masthead {
+    padding-bottom: 0;
+    border-bottom: none;
+    margin-bottom: 0;
     animation: fadeUp 0.9s ease-out both;
   }
 
-  .epigraph { animation-delay: 0.1s; }
-  .introduction { animation-delay: 0.2s; }
-  .part-three { animation-delay: 0.5s; }
-  .part-four { animation-delay: 0.6s; }
+  .vt-footer {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
 </style>
 <link rel="manifest" href="/site.webmanifest"/>
 <link rel="icon" href="/favicon.ico" sizes="48x48"/>
@@ -423,7 +190,7 @@
     <div class="tagline">Atlases, tools, and studies; a chronicle of wines tasted and winemakers met; a book of the people met over wine; and a community open to all.</div>
     <!-- ========== Doors ========== -->
     <nav class="doors" aria-label="Parts of the site">
-      <a class="door" href="#epigraph">
+      <a class="door" href="/introduction/">
         <span class="door-numeral door-fleuron" aria-hidden="true">❧</span>
         <span class="door-text">
           <span class="door-name">Vinotheca</span>
@@ -431,7 +198,7 @@
         </span>
         <span class="door-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="door" href="#library">
+      <a class="door" href="/library/">
         <span class="door-numeral">I</span>
         <span class="door-text">
           <span class="door-name">The Library</span>
@@ -439,7 +206,7 @@
         </span>
         <span class="door-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="door" href="#codex">
+      <a class="door" href="/chronicle/">
         <span class="door-numeral">II</span>
         <span class="door-text">
           <span class="door-name">The Chronicle</span>
@@ -447,14 +214,14 @@
         </span>
         <span class="door-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="door" href="#friends">
+      <a class="door" href="/book-of-friends/">
         <span class="door-numeral">III</span>
         <span class="door-text">
           <span class="door-name">The Book of Friends</span>
           <span class="door-gloss"><span class="door-mark">Forthcoming</span> · contacts made over wine</span>
         </span>
       </a>
-      <a class="door" href="#community">
+      <a class="door" href="/community/">
         <span class="door-numeral">IV</span>
         <span class="door-text">
           <span class="door-name">The Community</span>
@@ -478,411 +245,8 @@
       <span class="fleuron-inline">❧</span>
     </div>
   </header>
-
-  <!-- ========== Epigraph (Prešeren) ========== -->
-  <section class="epigraph" id="epigraph">
-    <div class="epigraph-opener">Epigraph</div>
-
-    <div class="stanza">
-      <div class="stanza-original">
-        Spet trte so rodile,<br>
-        prijat'lji, vince nam sladko,<br>
-        ki nam oživlja žile,<br>
-        srce razjasni in oko,<br>
-        <span class="short">ki utopi</span>
-        <span class="short">vse skrbi,</span>
-        v potrtih prsih up budi.
-      </div>
-      <div class="stanza-translation">
-        The vintage, friends, is over,<br>
-        And here sweet wine makes, once again,<br>
-        Sad eyes and hearts recover,<br>
-        Puts fire into every vein.<br>
-        <span class="short">Drowns dull care</span>
-        <span class="short">Everywhere</span>
-        And summons hope out of despair.
-      </div>
-    </div>
-
-    <div class="asterism">⁂</div>
-
-    <div class="stanza">
-      <div class="stanza-original">
-        Nazadnje še, prijat'lji,<br>
-        kozarce zase vzdignimo,<br>
-        ki smo zato se zbrat'li,<br>
-        ker dobro v srcu mislimo;<br>
-        <span class="short">dókaj dni</span>
-        <span class="short">naj živí</span>
-        vsak, kar nas dobrih je ljudi!
-      </div>
-      <div class="stanza-translation">
-        At last to our reunion —<br>
-        To us the toast! Let it resound,<br>
-        Since in this gay communion<br>
-        By thoughts of brotherhood we're bound.<br>
-        <span class="short">May joyful cheer</span>
-        <span class="short">Ne'er disappear</span>
-        From all good hearts now gathered here.
-      </div>
-    </div>
-
-    <div class="attribution">
-      — France Prešeren, <em>Zdravljica / A Toast</em> (1844)
-      <span class="translator">English translation by Janko Lavrin, 1954</span>
-    </div>
-  </section>
-
-  <!-- ========== Introduction ========== -->
-  <section class="introduction">
-    <p>Wine rewards close attention. A bottle is a piece of geography, a piece of history, and a personal opinion about taste — and the more ways you can look at it, the more it gives back.</p>
-
-    <p>The wine world is full of scores and full of prose, but surprisingly short of works that help you see patterns and find connections. The works collected here try to fill that gap. Each one answers a specific question a wine-curious person asks: where are the great sites for the grape I love; which lesser-known varieties are likely to win me over next; why do some regions on opposite sides of the world feel like cousins; which shared traits of character link winemakers across continents?</p>
-
-    <p><a href="#library"><em>The Library</em></a> is the public work — Maps that locate the wine world, Inquiries that pair a tool with its study, and Correspondence that answers a word with an offering. The two books that follow are private. <a href="#codex"><em>The Chronicle</em></a> keeps one person's experience as it accumulates: of wines tasted, and of winemakers met. <a href="#friends"><em>The Book of Friends</em></a>, forthcoming, keeps a third record, in a hand not the owner's: of the people met over wine. <a href="#community"><em>The Community</em></a>, forthcoming, is not a book but the people: one asking, another answering, and what they work out is left where anyone may read it.</p>
-  </section>
-
-  <!-- ========== PART ONE — The Common Library ========== -->
-  <section class="part-one" id="library">
-
-    <div class="part-marker">
-      <div class="part-roman">Part I</div>
-      <div class="part-ornament">❧</div>
-      <h2 class="part-title">The Library</h2>
-      <div class="part-description">
-        Atlases, inquiries, and resonances that describe the wine world as it is.
-      </div>
-    </div>
-
-    <!-- ===== Sub-section: Maps ===== -->
-    <div class="subsection maps-subsection" id="maps">
-      <div class="subsection-header">
-        <h3 class="subsection-title">Maps</h3>
-        <div class="subsection-subtitle">The wine world, located</div>
-        <span class="subsection-gloss">
-          Two atlases. One maps where the great sites are, arranged by grape; one maps the estates that make the world's recognized wines.
-        </span>
-      </div>
-
-      <!-- i. Maker Atlas -->
-      <div class="instrument">
-        <div class="instrument-numeral">i.</div>
-        <h3 class="instrument-title">
-          <a href="/library/maps/maker-atlas/">The Maker <em>Atlas</em> <span class="arrow">↗︎</span></a>
-        </h3>
-        <div class="instrument-kicker">The estates behind the world's recognised wines, placed on the map.</div>
-        <p class="instrument-body">A global atlas of wine estates across the principal producing regions. Balanced for geographic and grape coverage, and presented as a world map with a companion volume. A curated reference, not a ranking — the sister volume to the Vineyard Atlas, organised by place rather than by grape.</p>
-        <div class="instrument-meta">Atlas · Wine Estates · Global</div>
-        <a href="/library/maps/maker-atlas/" class="instrument-link">Open the atlas →</a>
-      </div>
-
-      <!-- ii. Vineyard Atlas -->
-      <div class="instrument">
-        <div class="instrument-numeral">ii.</div>
-        <h3 class="instrument-title">
-          <a href="/library/maps/vineyard-atlas/">The Vineyard <em>Atlas</em> <span class="arrow">↗︎</span></a>
-        </h3>
-        <div class="instrument-kicker">The world's greatest vineyards, arranged by grape.</div>
-        <p class="instrument-body">Monte Bello for Cabernet. Cannubi for Nebbiolo. Clos Saint-Urbain for Gewürztraminer. An illustrated atlas of the sites that set the standard — grouped not by country or appellation but by the grape they happen to make most beautifully. Browse by variety, download the full volume, or simply wander.</p>
-        <div class="instrument-meta">Atlas · Vineyards · Global</div>
-        <a href="/library/maps/vineyard-atlas/" class="instrument-link">Open the atlas →</a>
-      </div>
-    </div>
-
-    <div class="subsection-divider">· · ·</div>
-
-    <!-- ===== Sub-section: Works ===== -->
-    <div class="subsection works-subsection" id="inquiries">
-      <div class="subsection-header">
-        <h3 class="subsection-title">Inquiries</h3>
-        <div class="subsection-subtitle">Paired tools and studies</div>
-        <span class="subsection-gloss">
-          Three inquiries, each with two faces: an interactive instrument you can use, and the intellectual study behind it. The body of wine — its sensory grammar, read across grape varieties. The soul of wine — its cultural identity, read across regions. The hand of wine — its character, read across the people who make it.
-          <br><br>
-          The two faces of an Inquiry are the same question turned over twice. The Tool lets you move through the structure; the Study makes the argument that the structure is real. Each Inquiry shares its supporting documents across both faces.
-        </span>
-      </div>
-
-      <!-- iii. Body of Wine — grapes -->
-      <div class="work">
-        <div class="work-numeral">iii.</div>
-        <h3 class="work-title">The <em>Body</em> of Wine</h3>
-        <div class="work-kicker">The sensory grammar of wine, read across the grape varieties of the world.</div>
-        <p class="work-body">If Nebbiolo is a fixed point on your map, what else should you be exploring? If you love the floral aromatics, which lesser-known grapes carry the same signature? The Tool plots wine varieties as a network — each grape a node, each connection a shared sensory signature — and lets you wander the natural neighbourhoods that emerge: the floral aromatics, the dark structural reds, the mineral whites, and three others. The Study reads the resulting structure: which grapes sit at its gravitational centre, which sit at its edge, and which families cross the boundaries the trade has drawn. Built on the <em>TasteRank</em> algorithm, a careful measure of how each variety's sensory character compares to every other.</p>
-
-        <div class="work-faces">
-          <div class="work-face tool">
-            <div class="face-label">Tool</div>
-            <h4 class="face-title">
-              <a href="/library/inquiries/grape-affinities/">Grape <em>Affinities</em> <span class="arrow">↗︎</span></a>
-            </h4>
-            <div class="face-meta">101 varieties · 341 connections · 6 families</div>
-            <a href="/library/inquiries/grape-affinities/" class="face-link">Open the affinities →</a>
-          </div>
-
-          <div class="work-face study">
-            <div class="face-label">Study</div>
-            <h4 class="face-title">
-              <a href="/library/inquiries/body-of-wine/">The <em>Body</em> of Wine <span class="arrow">↗︎</span></a>
-            </h4>
-            <div class="face-meta">101 varieties · 13 sensory dimensions · 6 families</div>
-            <a href="/library/inquiries/body-of-wine/" class="face-link">Open the study →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- iv. Soul of Wine — regions -->
-      <div class="work">
-        <div class="work-numeral">iv.</div>
-        <h3 class="work-title">The <em>Soul</em> of Wine</h3>
-        <div class="work-kicker">The cultural identity of wine, read across fifty-nine regions of the world.</div>
-        <p class="work-body">Alsace and Santa Barbara grow some of the same grapes on cool slopes near cool water, yet they could not feel more different: one rooted in centuries of inheritance and tradition, the other young, inventive, still writing its own story. The Tool offers fifty-nine wine regions across two independent classification systems — identity and terroir — side by side; hover any region to see its kin in both systems light up at once. The Study makes the argument behind the surface: that the two systems do not agree, that the map is not the soul, and that the disagreement is where the good wine stories live.</p>
-
-        <div class="work-faces">
-          <div class="work-face tool">
-            <div class="face-label">Tool</div>
-            <h4 class="face-title">
-              <a href="/library/inquiries/region-affinities/">Region <em>Affinities</em> <span class="arrow">↗︎</span></a>
-            </h4>
-            <div class="face-meta">59 regions · 6 identities · 7 terroir families</div>
-            <a href="/library/inquiries/region-affinities/" class="face-link">Open the affinities →</a>
-          </div>
-
-          <div class="work-face study">
-            <div class="face-label">Study</div>
-            <h4 class="face-title">
-              <a href="/library/inquiries/soul-of-wine/">The <em>Soul</em> of Wine <span class="arrow">↗︎</span></a>
-            </h4>
-            <div class="face-meta">59 regions · 16 countries · 6 identities</div>
-            <a href="/library/inquiries/soul-of-wine/" class="face-link">Open the study →</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- v. Hand of Wine — winemakers -->
-      <div class="work">
-        <div class="work-numeral">v.</div>
-        <h3 class="work-title">The <em>Hand</em> of Wine</h3>
-        <div class="work-kicker">The character of wine, read across the people who make it.</div>
-        <p class="work-body">Some winemakers who have never met, work with different grapes, and live on different continents share a worldview — a way of talking about craft, terroir, tradition, and risk that marks them as quiet kin. The Tool lets a visitor pick a figure and see who stands close to them in character, with the textual evidence that puts them near each other. The Study reads the words winemakers and careful observers use, and surfaces the small communities of shared character that run beneath the map of regions and grapes.</p>
-
-        <div class="work-faces">
-          <div class="work-face tool forthcoming">
-            <div class="face-label">Tool</div>
-            <h4 class="face-title">
-              Winemaker <em>Affinities</em>
-            </h4>
-            <div class="face-meta">Kinship queries · Textual evidence</div>
-            <div class="face-status">
-              <span class="status-badge forthcoming">Forthcoming</span>
-            </div>
-          </div>
-
-          <div class="work-face study forthcoming">
-            <div class="face-label">Study</div>
-            <h4 class="face-title">
-              The <em>Hand</em> of Wine
-            </h4>
-            <div class="face-meta">Textual kinship · Shared character · Companion essay</div>
-            <div class="face-status">
-              <span class="status-badge forthcoming">Forthcoming</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="subsection-divider">· · ·</div>
-
-    <!-- ===== Sub-section: Correspondence ===== -->
-    <div class="subsection correspondence-subsection" id="correspondence">
-      <div class="subsection-header">
-        <h3 class="subsection-title">Correspondence</h3>
-        <div class="subsection-subtitle">Bring a word, receive an offering</div>
-        <span class="subsection-gloss">
-          Three oracles, in the classical sense — instruments of self-recognition where you bring a word, a phrase, a feeling, and receive a small, considered response against which your own situation becomes legible. The framework underneath makes the recognition non-arbitrary; the compression of the response is what makes the recognition possible.
-          <br><br>
-          Correspondence tools are not search engines and not recommenders. They give back fewer answers than you might expect, and they pause to let you decide whether the answer fits.
-        </span>
-      </div>
-
-      <!-- vi. Grape Resonances -->
-      <div class="instrument">
-        <div class="instrument-numeral">vi.</div>
-        <h3 class="instrument-title">
-          <a href="/library/correspondence/grape-resonances/">Grape <em>Resonances</em> <span class="arrow">↗︎</span></a>
-        </h3>
-        <div class="instrument-kicker">A way into the soul of wine through the language of feeling, answered in grapes.</div>
-        <p class="instrument-body">Grape Resonances asks what a feeling would taste like. Type a word, a phrase, a situation — <em>brotherhood, falling deeply in love, deciding whether to move across the country</em> — and receive one to four grapes whose character carries the same weather. It listens through the temperaments of fifty-nine wine regions, reaching the grape by way of the places that shaped it, and it answers sparingly — a few grapes offered with care, not a long list to wade through.</p>
-        <div class="instrument-meta">grapes · Feeling made flavour · A considered few</div>
-        <a href="/library/correspondence/grape-resonances/" class="instrument-link">Open the resonances →</a>
-      </div>
-
-      <!-- vii. Region Resonances -->
-      <div class="instrument">
-        <div class="instrument-numeral">vii.</div>
-        <h3 class="instrument-title">
-          <a href="/library/correspondence/region-resonances/">Region <em>Resonances</em> <span class="arrow">↗︎</span></a>
-        </h3>
-        <div class="instrument-kicker">A way into the soul of fifty-nine regions through the language of feeling.</div>
-        <p class="instrument-body">If a region's identity is a single word — Burgundy as devotion, Tokaj as melancholy, Santorini as survival — then the question turns naturally inward: what is your word, and where does it live? Bring a feeling — say, "old soul" or "stubborn quiet" — and Region Resonances answers with the regions whose own character already carries it. The felt companion to Region Affinities: where Affinities draws the map, Resonances finds the kin.</p>
-        <div class="instrument-meta">regions · identities · Kindred by feeling</div>
-        <a href="/library/correspondence/region-resonances/" class="instrument-link">Open the resonances →</a>
-      </div>
-
-      <!-- viii. Winemaker Resonances -->
-      <div class="instrument forthcoming">
-        <div class="instrument-numeral">viii.</div>
-        <h3 class="instrument-title">
-          Winemaker <em>Resonances</em>
-        </h3>
-        <div class="instrument-kicker">A way into the character of wine through the language of feeling, answered in the people who make it.</div>
-        <p class="instrument-body">Where Region Resonances answers a feeling with places, Winemaker Resonances answers it with people. Bring a state rather than a question — <em>I am feeling exploratory; I am homesick; I am about to make a difficult decision; I want to be reminded what care looks like</em> — and receive one to three winemakers whose disposition answers it, with their wines as the thing you can then go and drink. A winemaker is a person, and so carries character directly: this leaf listens to the makers themselves rather than reaching them through the temperament of a region. The response stays small by design — three names at most, and the reasons left short.</p>
-        <div class="instrument-meta">winemakers · Feeling made character · One to three names</div>
-        <div class="in-progress-note">
-          <span class="status-badge forthcoming">Forthcoming</span>
-        </div>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- ========== Divider between Part One and Part Two ========== -->
-  <div class="part-divider">
-    <span class="line"></span>
-    <span class="mark">❧</span>
-    <span class="line"></span>
-  </div>
-
-  <!-- ========== PART TWO — The Personal Codex ========== -->
-  <section class="part-two" id="codex">
-
-    <div class="part-marker">
-      <div class="part-roman">Part II</div>
-      <h2 class="part-title">The Chronicle</h2>
-      <div class="part-description">
-        The instruments and studies above look at wine in general. The codices are different in kind: they look at one person's experience of wine, as it accumulates — the wines tasted, and the makers met.
-      </div>
-    </div>
-
-    <!-- ix. Codex Vini -->
-    <div class="instrument">
-      <div class="instrument-numeral">ix.</div>
-      <h3 class="instrument-title">
-        <a href="/chronicle/codex-vini/">Codex <em>Vini</em> <span class="arrow">↗︎</span></a>
-      </h3>
-      <div class="instrument-kicker">A personal wine book: every bottle, every tasting.</div>
-      <p class="instrument-body">A book of the wines you have tasted, with filters for country, grape, color, and rating, an atlas of where they came from, and a collection that reads the whole. A member keeps a book of their own, private and seen by no one else. Codex Vini is under development: open the codex to see a sample and to request an invitation.</p>
-      <div class="instrument-meta">Sample · Private by invitation</div>
-      <a href="/chronicle/codex-vini/" class="instrument-link">Open the codex →</a>
-    </div>
-
-    <!-- x. Codex Vinitorum -->
-    <div class="instrument">
-      <div class="instrument-numeral">x.</div>
-      <h3 class="instrument-title">
-        <a href="/chronicle/codex-vinitorum/">Codex <em>Vinitorum</em> <span class="arrow">↗︎</span></a>
-      </h3>
-      <div class="instrument-kicker">A personal book of winemakers — every meeting, every memory.</div>
-      <p class="instrument-body">A book of the winemakers you have met, with filters for country, region, event, and signal, an atlas of where they work, and a collection that reads the whole. There is no rating: three quiet signals record how a meeting was felt. A member keeps a book of their own, private and seen by no one else. Codex Vinitorum is under development: open the codex to see a sample and to request an invitation.</p>
-      <div class="instrument-meta">Sample · Private by invitation</div>
-      <a href="/chronicle/codex-vinitorum/" class="instrument-link">Open the codex →</a>
-    </div>
-
-  </section>
-
-  <!-- ========== Divider between Part Two and Part Three ========== -->
-  <div class="part-divider">
-    <span class="line"></span>
-    <span class="mark">❧</span>
-    <span class="line"></span>
-  </div>
-
-  <!-- ========== PART THREE — The Book of Friends ========== -->
-  <section class="part-three" id="friends">
-
-    <div class="part-marker">
-      <div class="part-roman">Part III</div>
-      <h2 class="part-title">The Book of Friends</h2>
-      <div class="part-description">
-        The chronicle records what was tasted and who was met. This book is different in kind again: the entries in it are not in the owner's hand. The book is offered, the other party writes, and what is written stands. Where the chronicle looks back, this one looks forward.
-      </div>
-    </div>
-
-    <!-- xi. Album Amicorum -->
-    <div class="instrument forthcoming">
-      <div class="instrument-numeral">xi.</div>
-      <h3 class="instrument-title">
-        Album <em>Amicorum</em>
-      </h3>
-      <div class="instrument-kicker">A book carried to be written in by others — of people met over wine, and of what each of them cares for.</div>
-      <p class="instrument-body">A traveller carried a blank book, and at each meeting the other party inscribed it — a motto, a dedication, the place and the date — in a hand not the owner's, and so beyond later revision. What accumulated was not a list of acquaintances but a sequence of fixed occasions, each attested by the person who was there. This book keeps that, and sets aside the one part of it that has not aged: the old albums reserved their finest leaves for the eminent, and here there is no order of precedence.</p>
-      <p class="instrument-body">The objective is practical. Each entry records an acquaintance met in person, the place and date of the meeting, and the subject they spoke about with interest. Entries are kept by that subject rather than by name, so that an occasion in prospect — a dinner, a tasting, an introduction — can be matched to the people it suits.</p>
-      <div class="instrument-meta">Private · Kept by interest · Inscribed in another hand</div>
-      <div class="in-progress-note">
-        <span class="status-badge forthcoming">Forthcoming</span>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- ========== Divider between Part Three and Part Four ========== -->
-  <div class="part-divider">
-    <span class="line"></span>
-    <span class="mark">❧</span>
-    <span class="line"></span>
-  </div>
-
-  <!-- ========== PART FOUR — The Community ========== -->
-  <section class="part-four" id="community">
-
-    <div class="part-marker">
-      <div class="part-roman">Part IV</div>
-      <h2 class="part-title">The Community</h2>
-      <div class="part-description">
-        The three parts above are books, each kept in one pair of hands. This part
-        is not a book: it is the people, and the work of bringing them together
-        and keeping them there. Here one person asks and another answers, and what
-        one of them knows reaches the next. Where the books accumulate one
-        person's experience, this one accumulates what a group comes to know.
-      </div>
-    </div>
-
-    <!-- The Forum. NO NUMERAL, deliberately: the numerals number works, and a
-         place to talk is not a work. The block takes The Book's shape in Part
-         Two rather than Album Amicorum's, which is numbered. §6.15 decision 2
-         holds that no Latin instrument sits beneath this part; an English name
-         is not one. -->
-    <div class="instrument forthcoming">
-      <h3 class="instrument-title">
-        The <em>Forum</em>
-      </h3>
-      <div class="instrument-kicker">A room that does not empty — where a question asked tonight is still there next year, with its answers beside it.</div>
-      <p class="instrument-body">Wine has always been learned in company. The tasting group, the cellar visit, the long argument across a table about a vintage — knowledge moves between people who are in the same room, and stops when they leave it. What is wanted is the company without the room: a place where the person who knows can answer the person who does not, and where the answer is still there for the third person, who was not asking yet.</p>
-      <p class="instrument-body">The objective is practical. Someone brings what they have met — a maker, a bottle, a region worth the journey — and asks what they do not know: whether a vintage is ready, where to eat near a cellar door, who to write to for an appointment. The building is the work, not the opening: a community is made by the people.</p>
-      <div class="instrument-meta">Open to read · Sign up to write · Built by answering</div>
-      <div class="in-progress-note">
-        <span class="status-badge forthcoming">Forthcoming</span>
-      </div>
-    </div>
-
-  </section>
-
   <!-- ========== Footer ========== -->
   <footer class="vt-footer">
-    <div class="vt-footer-motto">
-      <span class="vt-footer-fleuron">❧</span>
-      <span class="vt-footer-motto-text"><em>in vino, cognitio</em></span>
-      <span class="vt-footer-fleuron">❧</span>
-    </div>
-    <div class="vt-footer-links">
-      <a href="/about/">About</a>
-      <a href="/share/">Share</a>
-      <a href="mailto:hello@thevinotheca.com">Correspondence</a>
-      <a href="https://github.com/thevinotheca/thevinotheca.com">GitHub</a>
-    </div>
     <div class="vt-footer-rights">© Jure Skarabot · MMXXVI &#183; All rights reserved</div>
   </footer>
 
