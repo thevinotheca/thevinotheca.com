@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+
+% --- Packages ---------------------------------------------------------------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={About Codex Vinitorum},pdfauthor={Vinotheca}}
+
+% --- Bordeaux color (the house style, as in the Codex Vini documents) -------
+\definecolor{bordeaux}{HTML}{7B2D26}
+
+\newcommand{\rights}{\copyright\ Jure Skarabot \quad\textperiodcentered\quad
+    MMXXVI \quad\textperiodcentered\quad All rights reserved}
+
+% --- Page style: the rights line and the page number at the foot ------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{{\small\color{bordeaux}\rights}\\[0.3em]\small\thepage}
+\setlength{\footskip}{2.6em}
+
+% --- Section formatting -----------------------------------------------------
+\titleformat{\section}[block]
+    {\normalsize\scshape\color{bordeaux}}{}{0em}{}%
+    [\vspace{2pt}{\color{bordeaux}\hrule}]
+\titlespacing*{\section}{0pt}{1.5em}{0.6em}
+
+\setlength{\parskip}{0.6\baselineskip}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ============================================================================
+% TITLE BLOCK
+% ============================================================================
+\begin{center}
+    {\color{bordeaux}\rule{\textwidth}{0.4pt}}\\[0.6em]
+    {\Large\scshape\color{bordeaux} About Codex Vinitorum}\\[0.4em]
+    {\itshape\color{bordeaux} A Personal Book of Winemakers}\\[0.4em]
+    The instrument, what it records, and the documents beside it\\[0.6em]
+    {\color{bordeaux}\rule{\textwidth}{0.4pt}}
+\end{center}
+\vspace{0.5em}
+
+% ============================================================================
+\section{The Instrument}
+
+Codex Vinitorum, the book of winemakers, is a personal record of the
+winemakers one person has met. It has three parts. \emph{The book} lists every
+winemaker and can be searched, sorted and filtered by country, region, event
+and signal. \emph{The atlas} places each winemaker on a map of where they
+work. \emph{The collection} reads the whole: where and when the meetings took
+place, and how the signals are distributed.
+
+It is the companion of Codex Vini, the book of wines tasted. Codex Vini keeps
+the bottle and its rating; Codex Vinitorum keeps the meeting. The name is
+Latin: \emph{vinitor}, genitive plural \emph{vinitorum}, is the classical word
+for a vine-dresser.
+
+% ============================================================================
+\section{A Book of One's Own}
+
+Each member keeps a separate book, private and seen by no one else. A member
+can export the whole record at any time, and can delete the account and
+everything in it. The page published on the Vinotheca site shows a sample,
+entered to show the book at work. Codex Vinitorum is under development.
+
+% ============================================================================
+\section{What a Winemaker Records}
+
+Name, estate, country, region, the event at which the meeting took place, the
+date met, and any of three signals. There is no biography and no note.
+
+% ============================================================================
+\section{Signals, Not a Rating}
+
+Codex Vini gives every wine a number. Codex Vinitorum gives a winemaker none.
+In place of a rating an entry may carry up to three signals: \emph{Felt close
+to}, \emph{Memorable encounter} and \emph{Stayed with me}. Each is marked or
+left on its own. They do not add up to a score and they produce no ranking.
+They describe the member's experience of the meeting, not the winemaker.
+
+% ============================================================================
+\section{Taxonomy}
+
+A winemaker is placed by two fields. \emph{Region} is chosen from the common
+list of wine regions that Codex Vini also uses, and it places the winemaker on
+the map. \emph{Estate} names the domaine or house, and is written as the
+member writes it.
+
+% ============================================================================
+\section{Companion Documents}
+
+\textbf{Signals.} The three signals, why they stand in place of a rating, and
+how they appear in the book, the atlas and the collection.
+
+\textbf{Region list.} The common list of countries and wine regions from which
+a region is chosen.
+
+\textbf{Regions.} Two sets of region profiles from \emph{The Soul of Wine}:
+the identity narratives and the terroir profiles.
+
+\textbf{Estates.} The estate maps of \emph{The Maker Atlas}.
+
+\end{document}

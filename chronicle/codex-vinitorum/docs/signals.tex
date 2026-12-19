@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+
+% --- Packages ---------------------------------------------------------------
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Codex Vinitorum: The Signals},pdfauthor={Vinotheca}}
+
+% --- Bordeaux color (the house style, as in the Codex Vini documents) -------
+\definecolor{bordeaux}{HTML}{7B2D26}
+
+\newcommand{\rights}{\copyright\ Jure Skarabot \quad\textperiodcentered\quad
+    MMXXVI \quad\textperiodcentered\quad All rights reserved}
+
+% --- Page style: the rights line and the page number at the foot ------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{{\small\color{bordeaux}\rights}\\[0.3em]\small\thepage}
+\setlength{\footskip}{2.6em}
+
+% --- Section formatting -----------------------------------------------------
+\titleformat{\section}[block]
+    {\normalsize\scshape\color{bordeaux}}{}{0em}{}%
+    [\vspace{2pt}{\color{bordeaux}\hrule}]
+\titlespacing*{\section}{0pt}{1.5em}{0.6em}
+
+\setlength{\parskip}{0.6\baselineskip}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ============================================================================
+% TITLE BLOCK
+% ============================================================================
+\begin{center}
+    {\color{bordeaux}\rule{\textwidth}{0.4pt}}\\[0.6em]
+    {\Large\scshape\color{bordeaux} The Signals}\\[0.4em]
+    {\itshape\color{bordeaux} Codex Vinitorum}\\[0.4em]
+    Why there is no rating, the three signals, and how they behave\\[0.6em]
+    {\color{bordeaux}\rule{\textwidth}{0.4pt}}
+\end{center}
+\vspace{0.5em}
+
+% ============================================================================
+\section{Why There Is No Rating}
+
+Codex Vinitorum records people. A number suits a wine, which can be tasted
+again and judged again; it does not suit a person. A rating kept against a
+winemaker's name would turn a meeting into a verdict. The codex therefore
+keeps no rating and produces no ranking. It keeps three signals about the
+meeting itself.
+
+% ============================================================================
+\section{The Three Signals}
+
+\textbf{Felt close to.} A sense of personal closeness with the winemaker.
+
+\textbf{Memorable encounter.} The meeting itself stood out: the occasion, the
+place or the exchange.
+
+\textbf{Stayed with me.} The encounter returned to mind after the day.
+
+% ============================================================================
+\section{How They Behave}
+
+\textbf{Independent.} Each signal is marked or left on its own. A meeting can
+be memorable without feeling close, or stay in mind without having been
+memorable at the time.
+
+\textbf{Unordered.} The three record different things and are not steps on one
+scale. There is no order among them.
+
+\textbf{Not a score.} They never combine into a number and never produce a
+ranking. Three signals are not better than one.
+
+\textbf{About the meeting.} A signal records the member's experience of the
+meeting. It is not a property of the winemaker or of the wine.
+
+\textbf{Sparing.} Most meetings carry none. An entry with no signal is as
+complete a record as an entry with three, and an unmarked signal is not a low
+mark.
+
+% ============================================================================
+\section{How They Appear}
+
+In \emph{the book} a marked signal shows as a fleuron, and the three always
+stand in the same order: Felt close to, Memorable encounter, Stayed with me.
+
+In \emph{the collection} two charts count them: how many entries carry each
+signal, and which combinations of signals the entries carry.
+
+On \emph{the atlas} the signals do not show. Every pin is the same size and
+the same colour, because the map marks that a meeting took place and nothing
+more.
+
+\end{document}

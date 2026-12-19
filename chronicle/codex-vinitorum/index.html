@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Codex Vinitorum — A Personal Record of Winemakers</title>
+<script>
+/* A member already signed in on this browser is taken to their own book, in
+   place of this sample; the member's side leaves the marker read here, which
+   says yes and nothing else. Add ?sample to the address to see the sample. */
+(function(){try{if(/(?:^|; )vt_member=1(?:;|$)/.test(document.cookie)&&!/[?&]sample(?:[=&]|$)/.test(location.search))location.replace('https://my.thevinotheca.com/vinitorum');}catch(e){}})();
+</script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vinotheca-base.css">
@@ -23,15 +29,23 @@
   header { text-align: left; margin-bottom: 8px; }
   .masthead { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px 40px; flex-wrap: wrap; }
   .masthead-left { min-width: 0; }
-  .masthead-right { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; padding-top: 14px; }
-  @media (max-width: 720px) { .masthead-right { align-items: flex-start; padding-top: 4px; } }
   .wordmark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 58px; font-weight: 500; line-height: 1.0; color: var(--wine); margin-bottom: 12px; }
   .wordmark em { font-style: italic; }
   @media (max-width: 720px) { .wordmark { font-size: 42px; } }
   .eyebrow { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 12px; }
   @media (max-width: 720px) { .eyebrow { letter-spacing: 0.12em; } }
   .motto-header { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; color: var(--wine-light); font-size: 18px; letter-spacing: 0.04em; }
-  .author { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; color: var(--ink-soft); font-size: 16px; }
+
+  /* The sample note, as on Codex Vini */
+  .sample-note { margin-top: 22px; max-width: 640px; }
+  .sample-lead { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 19px; color: var(--wine); line-height: 1.3; }
+  .sample-text { font-family: 'EB Garamond', Georgia, serif; font-size: 16px; color: var(--ink-soft); margin-top: 6px; }
+  .sample-links { margin-top: 16px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; }
+  .sample-links a { font-family: 'EB Garamond', Georgia, serif; font-size: 16px; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; padding: 9px 20px; border: 1px solid var(--wine); transition: background 0.15s, color 0.15s; }
+  .sample-links .invite { background: var(--wine); color: #fff; }
+  .sample-links .invite:hover { background: var(--wine-dark); border-color: var(--wine-dark); }
+  .sample-links .signin { color: var(--wine); }
+  .sample-links .signin:hover { background: var(--wine); color: #fff; }
 
   /* Header rules + document and ecosystem rows */
   .header-rule { border: none; border-top: 1px solid var(--border-soft); margin: 28px 0; }
@@ -186,7 +200,6 @@
   .popup-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
   .popup-estate { font-style: italic; color: var(--ink-soft); margin-bottom: 4px; font-size: 15px; }
   .popup-region { color: var(--ink-muted); font-size: 13px; margin-bottom: 12px; letter-spacing: 0.03em; }
-  .popup-bio { color: var(--ink-soft); margin-bottom: 12px; font-size: 14px; }
   .popup-signals { padding-top: 10px; border-top: 1px solid var(--border-soft); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .popup-signals .signals-text { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; color: var(--ink-muted); font-size: 13px; }
   .popup-signals .met-text { color: var(--ink-muted); font-size: 13px; font-family: 'Cormorant Garamond', Georgia, serif; }
@@ -231,9 +244,15 @@
         <div class="eyebrow">A Codex of Vinotheca</div>
         <div class="motto-header">❧ <em>in vino, cognitio</em> ❧</div>
       </div>
-      <div class="masthead-right">
-        <div class="author">Jure Skarabot · New York</div>
-      </div>
+    </div>
+
+    <div class="sample-note">
+      <p class="sample-lead">A sample, entered to show the book at work.</p>
+      <p class="sample-text">Keep a book of your own. Codex Vinitorum is under development. For more details, request an invitation.</p>
+      <p class="sample-links">
+        <a class="invite" href="mailto:hello@thevinotheca.com?subject=Invitation%20to%20the%20Chronicle">Request an invitation</a>
+        <a class="signin" href="https://my.thevinotheca.com/vinitorum">Sign in</a>
+      </p>
     </div>
 
     <hr class="header-rule" />
@@ -244,6 +263,7 @@
       <a class="doc-pill" href="/library/maps/maker-atlas/The_Maker_Atlas.pdf#page=1" target="_blank" rel="noopener">Estates</a>
       <a class="doc-pill" href="/library/inquiries/soul-of-wine/docs/layer1-descriptions.pdf#page=1" target="_blank" rel="noopener">Regions — Identity</a>
       <a class="doc-pill" href="/library/inquiries/soul-of-wine/docs/layer2-descriptions.pdf#page=1" target="_blank" rel="noopener">Regions — Terroir</a>
+      <a class="doc-pill" href="/chronicle/codex-vini/docs/region-list.pdf#page=1" target="_blank" rel="noopener">Region list</a>
       <a class="doc-pill" href="docs/signals.pdf#page=1" target="_blank" rel="noopener">Signals</a>
     </div>
 
@@ -609,7 +629,6 @@ function popupContent(w) {
       <div class="popup-name">${w.name}</div>
       <div class="popup-estate">${w.estate}</div>
       <div class="popup-region">${w.region.toUpperCase()} · ${w.country.toUpperCase()}</div>
-      <div class="popup-bio">${w.bio}</div>
       <div class="popup-signals">
         <span class="signals-text">${signalsText}</span>
         <span class="met-text">Met ${formatYear(w.date_met)}</span>

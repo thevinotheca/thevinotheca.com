@@ -32,10 +32,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 RIGHTS = "All rights reserved"
 A4 = (595.276, 841.89)
 RETIRED = ["TasteRank Explorer", "codexvini", "Research Project", "Personal Codex"]
-EXCEPTIONS = {
-    "chronicle/codex-vinitorum/docs/about.pdf": "waits for the conversion of Codex Vinitorum",
-    "chronicle/codex-vinitorum/docs/signals.pdf": "waits for the conversion of Codex Vinitorum",
-}
+EXCEPTIONS = {}
 SIDE_IN, FOOT_IN, DPI = 0.40, 0.22, 40      # the outer band that must stay empty
 
 

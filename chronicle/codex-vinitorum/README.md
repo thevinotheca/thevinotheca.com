@@ -2,7 +2,9 @@
 
 *In vino, cognitio.*
 
-A personal record of winemakers I have met — every encounter, plotted on a map, filterable by country, region, event, and affinity signals. A sibling to [Codex Vini](/chronicle/codex-vini/) and part of [Vinotheca](/).
+A personal book of winemakers met — each meeting plotted on a map, filterable by country, region, event, and signal. A sibling to [Codex Vini](/chronicle/codex-vini/) and part of [Vinotheca](/), published from this repository.
+
+The page shows a sample, entered to show the book at work.
 
 ## Live site
 
@@ -12,50 +14,37 @@ A personal record of winemakers I have met — every encounter, plotted on a map
 
 The site is organised into three sections:
 
-- **The Book** — sortable, searchable, filterable table of every winemaker met
-- **The Atlas** — interactive map (Leaflet + CARTO basemap) with one uniform pin per winemaker, popup showing bio and signals
+- **The Book** — sortable, searchable, filterable table of every winemaker in the sample
+- **The Atlas** — interactive map (Leaflet + CARTO basemap) with one uniform pin per winemaker
 - **The Collection** — six charts visualising the codex: encounters by country, by region, by event, by year, signal distribution, and signal combinations
-
-Plus:
-
-- **Cross-linked filters** — clicking any row in The Book flies the map to that winemaker and opens their entry; filters update the table independently
-- **Affinity signals** — three optional, orthogonal experience-side markers per entry: *Felt close to*, *Memorable encounter*, *Stayed with me*. The signals describe the user's experience of the encounter, not the winemaker as object; they do not compose into a score and do not produce a ranking
-- **Add Winemaker form** — in-browser form for generating new entries as encounters happen
-
 
 Each winemaker is recorded with:
 
 - Name, estate, country, region
-- Event and date of meeting (full date in data; year only on public-facing surfaces)
-- A short factual bio (~80–110 words) — lineage, training, substantive decisions, estate facts
-- Three optional affinity signal flags
+- Event and date of meeting
+- Three optional signals
 
+There is no biography and no rating.
 
-## Affinity signals
+## Signals
 
-This codex deliberately does not rate winemakers. Rating people on a personal record reduces a human encounter to a score, and that is not what this record is for. Instead, each entry can carry up to three optional signals, each describing the user's experience of the encounter rather than the winemaker as object:
+The codex does not rate winemakers. Each entry can carry up to three optional signals, each describing the meeting as it was experienced rather than the winemaker:
 
-- **Felt close to** — felt personal closeness with the winemaker
+- **Felt close to** — a sense of personal closeness with the winemaker
 - **Memorable encounter** — the meeting itself stood out
-- **Stayed with me** — the encounter persisted in your thinking after it ended
+- **Stayed with me** — the encounter returned to mind afterwards
 
-Each signal is independently on or off. The three are orthogonal — they do not combine into a numeric score and they do not produce a ranking. A small fleuron (❧) appears next to entries for each signal they carry, in fixed positional order. Different combinations are visually distinct without implying a hierarchy.
-
-The signals are meant to be rare enough to be meaningful. Most encounters will carry none. The discipline matters: an entry without signals is as honest a record as one with three.
-
-The three signals are the codex's fixed alternative to a numeric rating; that is an architectural decision, not a stylistic one.
-
+Each signal is independently on or off. The three do not combine into a score and do not produce a ranking. A fleuron (❧) marks each signal an entry carries, in a fixed order. Most encounters carry none.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `index.html` | The main app — self-contained HTML + CSS + JS |
-| `add_winemaker.html` | In-browser form for adding new winemakers |
-| `winemakers.json` | Single source of truth — every winemaker as a JSON object |
+| `winemakers.json` | The sample winemakers, each as a JSON object |
 | `regions.json` | Region → lat/lng lookup |
+| `docs/` | The About and Signals documents, with their sources |
 | `README.md` | This file |
-
 
 ## How to use
 
@@ -63,22 +52,7 @@ Open the [live site](/chronicle/codex-vinitorum/) in any modern browser. Use the
 
 To run locally, use a local server (`python3 -m http.server` from the repository root) and open `http://localhost:8000/chronicle/codex-vinitorum/`. The page loads `winemakers.json` and `regions.json` via `fetch()`, which most browsers block under the `file://` protocol — opening `index.html` by double-click will render the layout but show no entries.
 
-
-## Adding a new winemaker
-
-Entries are added through the in-browser form. The generated JSON is landed by the helper script rather than pasted into `winemakers.json` by hand.
-
-1. Open [`add_winemaker.html`](/chronicle/codex-vinitorum/add_winemaker.html)
-2. Fill in name, estate, country, region, event, date met, and a short factual bio. The country, region, and event fields autocomplete from existing values but accept anything new
-3. Coordinates auto-fill from the region's centroid if the region exists in `regions.json`; otherwise override manually
-4. Optionally mark any of the three affinity signals
-5. Click **Generate JSON** and **Copy to clipboard**
-6. If the region is new, add it first from Terminal with the `add_entry.py region "NAME" LAT LNG --codex vinitorum` command — the form shows it alongside the coordinates to pass
-7. In Terminal, run the `add_entry.py winemaker` command that the form names
-8. The script validates the entry, writes it to `winemakers.json`, and commits and pushes. The site deploys on push to `main` via Cloudflare Pages
-
-
-### Schema
+## Schema
 
 Every winemaker is a JSON object of this shape:
 
@@ -91,7 +65,6 @@ Every winemaker is a JSON object of this shape:
   "region": "Region",
   "event": "Event where met",
   "date_met": "YYYY-MM-DD",
-  "bio": "Short factual bio paragraph.",
   "lat": 0.0,
   "lng": 0.0,
   "felt_close_to": false,
@@ -101,35 +74,9 @@ Every winemaker is a JSON object of this shape:
 ```
 
 - `id` — stable slug derived from the name, URL-safe
-- `bio` — factual paragraph in the ~80–110 word range; lineage, training, substantive decisions, estate facts. No quality-claims, no personal impressions
-- `date_met` — ISO date `YYYY-MM-DD` (full date stored; year only shown publicly)
-- `lat` / `lng` — from `regions.json` for the winemaker's region, or overridden to estate-specific coordinates
+- `date_met` — ISO date `YYYY-MM-DD`
+- `lat` / `lng` — the centroid of the winemaker's region
 - `felt_close_to`, `memorable_encounter`, `stayed_with_me` — booleans, each independently optional
-
-
-## Bio discipline
-
-The bios in this codex are written in a factual, encyclopedic register — closer to a producer reference than to wine criticism. The aim:
-
-- *No quality-claims* — avoid "foremost," "greatest," "rivals," "elevated to international recognition"
-- *No comparative judgments* — avoid "ranks alongside," "in the same conversation as"
-- *No personal impressions* — avoid "at tastings he is...," "magnetic," "warm and gregarious." Character and disposition are not the bio's job; if there is anything to say about the encounter itself, the affinity signals are where it lives
-- *Yes to lineage, training, substantive decisions, estate facts* — generation, who they took over from, when they converted to biodynamic, what cuvées they make, what soils, what philosophy is articulated in their winemaking
-
-The bios are working content. They will be refined over time as new information surfaces.
-
-
-## Architecture
-
-Codex Vinitorum is a Part II artefact under the Vinotheca architecture — a personal codex, not part of the Library. The architectural rule is locked: the Library (Part I: Maps, Works, Correspondence, Reference) and the Personal Codex (Part II) do not interact. Codex Vinitorum is standalone — its content does not feed any of the Library's leaves. The winemakers recorded here populate the codex because they are who I have met, not because they appear in any analytical corpus.
-
-
-## About
-
-This codex grew out of two decades of attending winemaker tastings, dinners, and estate visits. It is a personal reference tool — a record of encounters with the people who make the wine, organised for my own lookup and reflection.
-
-The companion record of wines tasted lives at [Codex Vini](/chronicle/codex-vini/). The two codices share the same Personal Codex register but do not cross-reference: a wine in Codex Vini may or may not have been made by a winemaker in Codex Vinitorum, and the two records are kept separate by design.
-
 
 ## License
 
