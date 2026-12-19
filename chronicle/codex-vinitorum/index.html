@@ -108,6 +108,8 @@
   .book-table .col-signals { white-space: nowrap; }
   .book-table .col-signal { text-align: center; white-space: nowrap; padding-left: 8px; padding-right: 8px; }
   .book-table th.col-signal-header { text-align: center; font-size: 13px; letter-spacing: 0.03em; padding-left: 8px; padding-right: 8px; }
+  /* The signals order nothing: their headings are not controls */
+  .book-table th.col-signal-header, .book-table th.col-signal-header:hover { cursor: default; color: var(--ink-soft); }
   .book-table .col-signal .fleuron { font-size: 18px; }
   .fleurons { display: inline-flex; gap: 3px; align-items: baseline; }
   .fleuron { color: var(--wine-light); font-size: 16px; cursor: help; position: relative; }
@@ -120,16 +122,16 @@
 
     .book-table thead { display: block }
     .book-table thead tr { display: flex; flex-wrap: wrap; gap: 2px 2px;
-      padding: 7px 10px 8px; background: var(--paper-deep);
-      border-bottom: 1px solid var(--border) }
+      padding: 7px 10px 8px; background: var(--paper);
+      border-bottom: 1.5px solid var(--rule-table) }
     .book-table thead th { display: inline-block; width: auto; border: none;
       background: transparent; padding: 10px 9px; font-size: 12px; font-style: italic;
       line-height: 1.15; text-align: left; white-space: nowrap; border-radius: 3px;
       color: var(--ink-muted) }
-    .book-table thead th.col-signal-header { text-align: left; font-size: 12px;
-      padding: 10px 9px }
+    /* The heading row is the sort row here, and the signals order nothing */
+    .book-table thead th.col-signal-header { display: none }
     .book-table thead th:has(.sort-indicator:not(:empty)) { color: var(--wine);
-      background: var(--paper-raised) }
+      background: var(--wine-tint) }
     .book-table thead th .sort-indicator { width: auto; margin-left: 3px; font-size: 8px }
 
     .book-table, .book-table tbody, .book-table tbody tr { display: block; width: auto }
@@ -330,9 +332,9 @@
             <th data-sort="region">Region <span class="sort-indicator"></span></th>
             <th data-sort="country">Country <span class="sort-indicator"></span></th>
             <th data-sort="met">Met <span class="sort-indicator"></span></th>
-            <th class="col-signal-header" data-sort="felt_close_to" title="Felt close to">Close <span class="sort-indicator"></span></th>
-            <th class="col-signal-header" data-sort="memorable_encounter" title="Memorable encounter">Memorable <span class="sort-indicator"></span></th>
-            <th class="col-signal-header" data-sort="stayed_with_me" title="Stayed with me">Stayed <span class="sort-indicator"></span></th>
+            <th class="col-signal-header" title="Felt close to">Close</th>
+            <th class="col-signal-header" title="Memorable encounter">Memorable</th>
+            <th class="col-signal-header" title="Stayed with me">Stayed</th>
           </tr>
         </thead>
         <tbody id="book-tbody"></tbody>
@@ -524,14 +526,6 @@ function sortAndRender() {
       case "region": av = a.region; bv = b.region; break;
       case "country": av = a.country; bv = b.country; break;
       case "met": av = a.date_met || ""; bv = b.date_met || ""; break;
-      case "felt_close_to":
-      case "memorable_encounter":
-      case "stayed_with_me":
-        // Sort entries with the signal first (true = 1 > false = 0), tiebreak by name
-        av = a[sortField] ? 1 : 0;
-        bv = b[sortField] ? 1 : 0;
-        if (av !== bv) return (bv - av) * sortDir;
-        return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
       default: av = a.name; bv = b.name;
     }
     if (av < bv) return -1 * sortDir;
